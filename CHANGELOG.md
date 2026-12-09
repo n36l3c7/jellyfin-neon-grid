@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-09
+
+### Added
+
+- Cards: thin neon frame at rest that brightens on hover, with a halo along the edge instead of the stock dark veil. Nothing lifts or zooms.
+- Slice-shift glitch on the cover when the pointer enters a card, once, on pointer devices only. It is skipped with reduced motion and on browsers that cannot load the embedded filter.
+- Overlay buttons on dark discs with a neon rim; played state in red and favourite in amber.
+- Red chamfered badges for the played tick and the unplayed count, and red progress bars with a glow, in both layouts.
+- Display font on card titles, alphabet picker with a glowing selected letter, paging and search field accents.
+
 ## [0.3.0] - 2026-12-09
 
 ### Added
@@ -36,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Approved static design mockups for every area of the interface.
 - GitHub Pages site skeleton in `docs/`.
 
+[0.4.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.4.0
 [0.3.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.3.0
 [0.2.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.2.0
 [0.1.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.1.0
