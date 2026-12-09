@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-09
+
+### Added
+
+- Header: clear at the top of the page and solid with a neon line once scrolled, on browsers with scroll-driven animations; solid everywhere else. The TV header stays clear.
+- Tabs in the display font, with a glowing label and a neon underline on the active one. The library links of the Modern layout get the same treatment.
+- Wordmark logo in the Modern header, and a chamfered accent tile for the user button.
+- Drawer on the surface colour with a neon edge, amber section headers and a blue selected item with a left bar.
+- Starfield, glowing horizon and perspective floor behind the home and login pages, controlled by the new `--neon-horizon` and `--neon-floor-opacity` variables.
+- Login page: framed panel, wordmark above it, glowing title and light scanlines.
+
 ## [0.4.0] - 2026-12-09
 
 ### Added
@@ -46,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Approved static design mockups for every area of the interface.
 - GitHub Pages site skeleton in `docs/`.
 
+[0.5.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.5.0
 [0.4.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.4.0
 [0.3.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.3.0
 [0.2.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.2.0

@@ -26,8 +26,12 @@
  *   8. Form fields
  *   9. Cards
  *  10. Libraries and search
- *  11. Reduced motion
- *  12. Logo data
+ *  11. Header and tabs
+ *  12. Drawer
+ *  13. Home and login background
+ *  14. Login
+ *  15. Reduced motion
+ *  16. Logo data
  */
 
 /* ==========================================================================
@@ -64,6 +68,11 @@
 
   /* Motion */
   --neon-glitch-time: 0.4s;
+
+  /* Floor behind the home and login pages: where the horizon sits, and how
+     visible the whole thing is (0 hides it) */
+  --neon-horizon: 68%;
+  --neon-floor-opacity: 1;
 
   /* Type */
   --neon-font-display: "Rajdhani", "Segoe UI", "Noto Sans", sans-serif;
@@ -731,7 +740,329 @@ img[src*="icon-transparent"] {
 }
 
 /* ==========================================================================
-   11. Reduced motion
+   11. Header and tabs
+   Solid bar with a neon line. Where the browser supports scroll-driven
+   animations the bar starts transparent and turns solid as the page scrolls.
+   ========================================================================== */
+
+.skinHeader-withBackground,
+.skinHeader.semiTransparent,
+.MuiAppBar-root.MuiAppBar-colorTransparent {
+  border-bottom: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  background-color: rgba(7, 7, 13, 0.92);
+  background-image: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .layout-desktop .skinHeader-withBackground,
+  .layout-desktop .skinHeader.semiTransparent,
+  .layout-mobile .skinHeader-withBackground,
+  .layout-mobile .skinHeader.semiTransparent,
+  .MuiAppBar-root.MuiAppBar-colorTransparent {
+    border-bottom-color: transparent;
+    background-color: rgba(7, 7, 13, 0);
+    animation: neon-header-solid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 140px;
+  }
+}
+
+@keyframes neon-header-solid {
+  from {
+    border-bottom-color: transparent;
+    background-color: rgba(7, 7, 13, 0);
+  }
+
+  to {
+    border-bottom-color: rgba(var(--neon-accent-rgb), 0.5);
+    background-color: rgba(7, 7, 13, 0.92);
+  }
+}
+
+/* The TV header scrolls away with the page, so it can stay clear */
+.layout-tv .skinHeader-withBackground,
+.layout-tv .skinHeader.semiTransparent {
+  border-bottom-color: rgba(var(--neon-accent-rgb), 0.3);
+  background-color: transparent;
+}
+
+/* Tabs */
+.emby-tab-button {
+  font-family: var(--neon-font-display);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.15s ease;
+}
+
+.emby-tab-button-active {
+  color: var(--neon-text);
+  text-shadow: 0 0 8px var(--neon-accent), 0 0 22px rgba(var(--neon-accent-rgb), 0.5);
+}
+
+.emby-tab-button-active::after {
+  content: "";
+  position: absolute;
+  right: 1em;
+  bottom: 0;
+  left: 1em;
+  height: 2px;
+  background: var(--neon-accent);
+  box-shadow: 0 0 8px var(--neon-accent), 0 0 18px rgba(var(--neon-accent-rgb), 0.6);
+}
+
+.emby-tab-button.show-focus:focus {
+  text-shadow: none;
+}
+
+/* Modern layout: the library links in the bar behave like tabs */
+.MuiAppBar-root .MuiButton-root.MuiButton-colorPrimary {
+  color: var(--neon-text);
+  box-shadow: inset 0 -2px 0 var(--neon-accent);
+  text-shadow: 0 0 8px var(--neon-accent), 0 0 22px rgba(var(--neon-accent-rgb), 0.5);
+}
+
+/* Modern layout: the wordmark replaces the icon and the server name */
+.MuiAppBar-root a[href="#/"] {
+  font-size: 0;
+}
+
+.MuiAppBar-root a[href="#/"] img {
+  width: auto;
+  max-width: none !important;
+  height: 28px;
+  max-height: none !important;
+  content: var(--neon-logo);
+}
+
+/* User button: a chamfered accent tile */
+.headerUserButton,
+.MuiAppBar-root .MuiAvatar-root {
+  border-radius: 0;
+  color: var(--neon-on-accent);
+  background-color: var(--neon-accent);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+.headerUserButton .headerUserImage {
+  border-radius: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .headerUserButton.paper-icon-button-light:hover:not(:disabled) {
+    color: var(--neon-on-accent);
+    background-color: var(--neon-accent);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.24));
+  }
+}
+
+/* ==========================================================================
+   12. Drawer
+   ========================================================================== */
+
+.mainDrawer,
+.MuiDrawer-paper {
+  border-right: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  background-color: var(--neon-surface);
+  background-image: none;
+}
+
+.tmla-mask,
+.MuiDrawer-root > .MuiBackdrop-root {
+  background-color: rgba(7, 7, 13, 0.62);
+}
+
+.sidebarHeader,
+.MuiDrawer-paper .MuiListSubheader-root {
+  color: var(--neon-amber);
+  background-color: transparent;
+  font-family: var(--neon-font-display);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.navMenuOption {
+  color: var(--neon-text);
+}
+
+.navMenuOption-selected,
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+  color: var(--neon-accent);
+  background: rgba(var(--neon-accent-rgb), 0.14) !important;
+  box-shadow: inset 3px 0 0 var(--neon-accent);
+}
+
+.MuiDrawer-paper .MuiListItemIcon-root {
+  color: inherit;
+}
+
+/* ==========================================================================
+   13. Home and login background
+   A starfield, a glowing horizon and a perspective floor, drawn behind the
+   home and login pages only. They are painted by the page itself, so the
+   shared background container has to be see-through when it holds no
+   backdrop image.
+   ========================================================================== */
+
+.backgroundContainer:not(.withBackdrop) {
+  background: none;
+}
+
+#indexPage::before,
+#loginPage::before,
+#indexPage::after,
+#loginPage::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  opacity: var(--neon-floor-opacity);
+  pointer-events: none;
+}
+
+/* Floor */
+#indexPage::before,
+#loginPage::before {
+  top: var(--neon-horizon);
+  right: -60%;
+  left: -60%;
+  height: 130%;
+  background-image:
+    linear-gradient(rgba(var(--neon-accent-rgb), 0.42) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--neon-accent-rgb), 0.42) 1px, transparent 1px);
+  background-position: 50% 0;
+  background-size: 64px 64px;
+  transform: perspective(320px) rotateX(64deg);
+  transform-origin: 50% 0;
+}
+
+/* Stars, glow and the horizon line */
+#indexPage::after,
+#loginPage::after {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image:
+    linear-gradient(rgb(var(--neon-accent-rgb)), rgb(var(--neon-accent-rgb))),
+    linear-gradient(rgba(var(--neon-accent-rgb), 0), rgba(var(--neon-accent-rgb), 0.35) 45%, rgba(var(--neon-accent-rgb), 0.35) 55%, rgba(var(--neon-accent-rgb), 0)),
+    radial-gradient(1.5px 1.5px at 12% 14%, rgba(255, 255, 255, 0.55), transparent 100%),
+    radial-gradient(1.5px 1.5px at 38% 9%, rgba(255, 255, 255, 0.5), transparent 100%),
+    radial-gradient(1px 1px at 27% 30%, rgba(255, 255, 255, 0.45), transparent 100%),
+    radial-gradient(1px 1px at 47% 40%, rgba(255, 255, 255, 0.4), transparent 100%),
+    radial-gradient(1px 1px at 18% 48%, rgba(255, 255, 255, 0.4), transparent 100%),
+    radial-gradient(1.5px 1.5px at 91% 11%, rgba(255, 255, 255, 0.5), transparent 100%),
+    radial-gradient(1px 1px at 72% 24%, rgba(255, 255, 255, 0.4), transparent 100%),
+    radial-gradient(1px 1px at 61% 52%, rgba(255, 255, 255, 0.35), transparent 100%),
+    radial-gradient(ellipse 70% 42% at 50% var(--neon-horizon), rgba(var(--neon-accent-rgb), 0.17), transparent 70%);
+  background-repeat: no-repeat;
+  background-position:
+    0 var(--neon-horizon),
+    0 var(--neon-horizon),
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  background-size:
+    100% 2px,
+    100% 24px,
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    auto;
+}
+
+/* Titles stay readable where they sit over the floor */
+#indexPage .cardText,
+#indexPage .sectionTitle {
+  text-shadow: 0 0 4px var(--neon-bg), 0 0 10px var(--neon-bg);
+}
+
+/* ==========================================================================
+   14. Login
+   ========================================================================== */
+
+/* Light scanlines over the login background */
+#loginPage::after {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(7, 7, 13, 0.3) 0, rgba(7, 7, 13, 0.3) 1px, transparent 1px, transparent 3px),
+    linear-gradient(rgb(var(--neon-accent-rgb)), rgb(var(--neon-accent-rgb))),
+    linear-gradient(rgba(var(--neon-accent-rgb), 0), rgba(var(--neon-accent-rgb), 0.35) 45%, rgba(var(--neon-accent-rgb), 0.35) 55%, rgba(var(--neon-accent-rgb), 0)),
+    radial-gradient(1.5px 1.5px at 12% 14%, rgba(255, 255, 255, 0.55), transparent 100%),
+    radial-gradient(1.5px 1.5px at 38% 9%, rgba(255, 255, 255, 0.5), transparent 100%),
+    radial-gradient(1px 1px at 27% 30%, rgba(255, 255, 255, 0.45), transparent 100%),
+    radial-gradient(1.5px 1.5px at 91% 11%, rgba(255, 255, 255, 0.5), transparent 100%),
+    radial-gradient(1px 1px at 72% 24%, rgba(255, 255, 255, 0.4), transparent 100%),
+    radial-gradient(ellipse 70% 42% at 50% var(--neon-horizon), rgba(var(--neon-accent-rgb), 0.17), transparent 70%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position:
+    0 0,
+    0 var(--neon-horizon),
+    0 var(--neon-horizon),
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  background-size:
+    auto,
+    100% 2px,
+    100% 24px,
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    auto;
+}
+
+/* Framed panel with the wordmark above it */
+#loginPage > .padded-bottom-page {
+  position: relative;
+  box-sizing: border-box;
+  width: 94%;
+  max-width: 460px;
+  margin: 150px auto 40px;
+  padding: 26px 28px 22px !important;
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  border-radius: var(--neon-radius);
+  background: rgba(14, 15, 26, 0.86);
+  box-shadow: 0 0 26px rgba(var(--neon-accent-rgb), 0.16);
+}
+
+#loginPage > .padded-bottom-page::before {
+  content: "";
+  position: absolute;
+  top: -112px;
+  right: 0;
+  left: 0;
+  height: 84px;
+  background: var(--neon-logo) center / contain no-repeat;
+}
+
+#loginPage h1 {
+  margin-top: 0;
+  text-align: center;
+  text-shadow: 0 0 8px var(--neon-accent), 0 0 22px rgba(var(--neon-accent-rgb), 0.5);
+}
+
+#loginPage .loginDisclaimer {
+  color: var(--neon-muted);
+}
+
+/* ==========================================================================
+   15. Reduced motion
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -742,7 +1073,8 @@ img[src*="icon-transparent"] {
   .emby-select-withcolor,
   .cardScalable,
   .cardOverlayContainer,
-  .cardOverlayButton {
+  .cardOverlayButton,
+  .emby-tab-button {
     transition: none;
   }
 
@@ -752,7 +1084,7 @@ img[src*="icon-transparent"] {
 }
 
 /* ==========================================================================
-   12. Logo data
+   16. Logo data
    The logo is embedded so the theme works from a single file. To use your
    own, override the two variables with url("...") values pointing at images
    you host: a wordmark about 3.4 times wider than tall, and a square icon.
