@@ -5,7 +5,7 @@
  * Use it either by pasting this file into Dashboard > Branding > Custom CSS,
  * or by importing it there:
  *
- *   @import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/jellyfin-neon.css");
+ *   @import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/jellyfin-neon.css");
  *
  * Everything meant to be customised is a --neon-* variable in section 1.
  * Override them in the Custom CSS box, after the import.
@@ -160,7 +160,7 @@ html:root {
   font-display: swap;
   src:
     local("Rajdhani Medium"),
-    url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/assets/fonts/rajdhani-latin-500.woff2") format("woff2");
+    url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/assets/fonts/rajdhani-latin-500.woff2") format("woff2");
 }
 
 @font-face {
@@ -170,7 +170,7 @@ html:root {
   font-display: swap;
   src:
     local("Rajdhani SemiBold"),
-    url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/assets/fonts/rajdhani-latin-600.woff2") format("woff2");
+    url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/assets/fonts/rajdhani-latin-600.woff2") format("woff2");
 }
 
 @font-face {
@@ -180,7 +180,7 @@ html:root {
   font-display: swap;
   src:
     local("Rajdhani Bold"),
-    url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/assets/fonts/rajdhani-latin-700.woff2") format("woff2");
+    url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/assets/fonts/rajdhani-latin-700.woff2") format("woff2");
 }
 
 /* ==========================================================================

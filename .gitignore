@@ -4,6 +4,7 @@ node_modules/
 # Local test environment: media, Jellyfin config and data, working screenshots
 .local/
 screenshots/
+!docs/assets/screenshots/
 test-results/
 playwright-report/
 
