@@ -3,16 +3,16 @@
 A cyberpunk neon CSS theme for the Jellyfin web client.
 
 [![Lint](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml/badge.svg)](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml)
-![Version](https://img.shields.io/badge/version-0.5.0-3d9bff)
+![Version](https://img.shields.io/badge/version-0.6.0-3d9bff)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-ffb224)](LICENSE)
 
 Documentation: <https://n36l3c7.github.io/jellyfin-neon-grid/>
 
 ## Status
 
-The project is under construction. Version 0.5.0 covers the foundation, the
-cards and the shell: header, tabs, drawer, the home background and the login
-page. Detail pages, player and dialogs follow in the next releases.
+The project is under construction. Version 0.6.0 covers the foundation, the
+cards, the shell and the detail pages for movies, series, seasons and
+collections. Player and dialogs follow in the next releases.
 Progress is tracked in the [changelog](CHANGELOG.md).
 
 ## What it is
@@ -95,6 +95,8 @@ removing one of these properties is a breaking change.
 | `--neon-glitch-time` | `0.4s` | Duration of the card hover glitch. |
 | `--neon-horizon` | `68%` | Height of the horizon line behind the home and login pages. |
 | `--neon-floor-opacity` | `1` | Visibility of the starfield, horizon and floor. `0` hides them. |
+| `--neon-backdrop-blur` | `14px` | Blur of the backdrop image behind detail pages. |
+| `--neon-backdrop-dim` | `0.72` | Darkness of the veil over that backdrop, from 0 to 1. |
 | `--neon-font-display` | `"Rajdhani", ...` | Titles, buttons, labels. |
 | `--neon-font-body` | `"Noto Sans", ...` | Body text. |
 | `--neon-logo` | `embedded image` | Wordmark logo, as a url("...") value. |

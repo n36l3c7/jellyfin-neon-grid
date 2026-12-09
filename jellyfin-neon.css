@@ -30,8 +30,9 @@
  *  12. Drawer
  *  13. Home and login background
  *  14. Login
- *  15. Reduced motion
- *  16. Logo data
+ *  15. Detail pages
+ *  16. Reduced motion
+ *  17. Logo data
  */
 
 /* ==========================================================================
@@ -73,6 +74,11 @@
      visible the whole thing is (0 hides it) */
   --neon-horizon: 68%;
   --neon-floor-opacity: 1;
+
+  /* Backdrop image behind detail pages: blur radius, and how dark the veil
+     over it is (0 clear, 1 black) */
+  --neon-backdrop-blur: 14px;
+  --neon-backdrop-dim: 0.72;
 
   /* Type */
   --neon-font-display: "Rajdhani", "Segoe UI", "Noto Sans", sans-serif;
@@ -1062,7 +1068,193 @@ img[src*="icon-transparent"] {
 }
 
 /* ==========================================================================
-   15. Reduced motion
+   15. Detail pages
+   ========================================================================== */
+
+/* Backdrop: fills the page, blurred and dimmed so text never sits on a busy
+   image. The TV layout skips the blur to stay light. */
+.backdropImage {
+  filter: blur(var(--neon-backdrop-blur)) saturate(0.7);
+  transform: scale(1.06);
+}
+
+.layout-tv .backdropImage {
+  filter: none;
+  transform: none;
+}
+
+.backgroundContainer.withBackdrop {
+  opacity: 1;
+  background:
+    linear-gradient(
+      rgba(7, 7, 13, calc(var(--neon-backdrop-dim) - 0.14)),
+      rgba(7, 7, 13, calc(var(--neon-backdrop-dim) + 0.16)) 75%
+    );
+}
+
+.noBackdropTransparency .detailPageWrapperContainer {
+  background: none;
+}
+
+.detailPageSecondaryContainer {
+  background: linear-gradient(rgba(7, 7, 13, 0), rgba(7, 7, 13, 0.6) 28em);
+}
+
+/* Ribbon: a dark band framed by two neon lines */
+.detailRibbon {
+  box-sizing: border-box;
+  border-top: 1px solid rgba(var(--neon-accent-rgb), 0.6);
+  border-bottom: 1px solid rgba(var(--neon-accent-rgb), 0.6);
+  background-color: rgba(7, 7, 13, 0.66);
+  background-image: none;
+  box-shadow: 0 0 18px rgba(var(--neon-accent-rgb), 0.22);
+}
+
+/* Poster */
+.detailImageContainer .cardBox:not(.visualCardBox) .cardScalable {
+  box-shadow:
+    0 0 0 1px var(--neon-accent),
+    0 0 14px rgba(var(--neon-accent-rgb), 0.3),
+    0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Title block */
+h1.itemName,
+h1.parentName {
+  text-shadow: 0 0 8px var(--neon-accent), 0 0 24px rgba(var(--neon-accent-rgb), 0.45);
+}
+
+.itemName.originalTitle {
+  color: var(--neon-muted);
+  text-shadow: none;
+}
+
+.itemMiscInfo {
+  color: var(--neon-muted);
+}
+
+.mediaInfoOfficialRating {
+  border-color: rgba(var(--neon-accent-rgb), 0.55);
+  border-radius: 3px;
+  color: var(--neon-text);
+  font-family: var(--neon-font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.starRatingContainer {
+  color: var(--neon-text);
+}
+
+/* Action buttons: outlined discs, with Play as the one filled button */
+.mainDetailButtons .detailButton {
+  width: 3em;
+  height: 3em;
+  margin: 0 0.3em 0 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  border-radius: 50%;
+  color: var(--neon-text);
+  background: rgba(7, 7, 13, 0.5);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mainDetailButtons .detailButton:hover {
+  border-color: var(--neon-accent);
+  color: var(--neon-text);
+  background: rgba(var(--neon-accent-rgb), 0.18);
+}
+
+.mainDetailButtons .detailButton.btnPlay {
+  width: 4.4em;
+  border: 0;
+  border-radius: 0;
+  color: var(--neon-on-accent);
+  background: var(--neon-accent);
+  clip-path: var(--neon-chamfer-shape);
+}
+
+.mainDetailButtons .detailButton.btnPlay:hover {
+  color: var(--neon-on-accent);
+  background: var(--neon-accent) linear-gradient(rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.24));
+}
+
+.mainDetailButtons .detailButton.show-focus:focus {
+  border-color: var(--neon-text);
+  color: var(--neon-on-accent);
+  background: var(--neon-accent);
+}
+
+/* Body */
+.tagline {
+  color: var(--neon-amber);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 10px rgba(var(--neon-amber-rgb), 0.4);
+}
+
+.overview {
+  line-height: 1.65;
+}
+
+.detailsGroupItem .label,
+.itemDetailsGroup .label {
+  color: var(--neon-muted);
+  font-family: var(--neon-font-display);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.itemTags .button-link,
+.itemExternalLinks .button-link,
+.detailsGroupItem .button-link {
+  color: var(--neon-text);
+}
+
+.itemTags .button-link:hover,
+.itemExternalLinks .button-link:hover,
+.detailsGroupItem .button-link:hover {
+  color: var(--neon-accent);
+}
+
+/* Episode and track lists */
+.listItem {
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.listItem-border {
+  border-color: rgba(var(--neon-accent-rgb), 0.14);
+}
+
+.listItem:hover {
+  box-shadow: inset 3px 0 0 var(--neon-accent);
+}
+
+.listItemImage {
+  border-radius: var(--neon-radius);
+  box-shadow: 0 0 0 1px rgba(var(--neon-accent-rgb), 0.24);
+}
+
+.listItemBodyText:not(.secondary) {
+  font-family: var(--neon-font-display);
+  font-size: 108%;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.listItem .secondary {
+  color: var(--neon-muted);
+}
+
+.listItemImageButton {
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.7);
+  color: var(--neon-text);
+  background-color: rgba(7, 7, 13, 0.72);
+}
+
+/* ==========================================================================
+   16. Reduced motion
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1074,7 +1266,9 @@ img[src*="icon-transparent"] {
   .cardScalable,
   .cardOverlayContainer,
   .cardOverlayButton,
-  .emby-tab-button {
+  .emby-tab-button,
+  .detailButton,
+  .listItem {
     transition: none;
   }
 
@@ -1084,7 +1278,7 @@ img[src*="icon-transparent"] {
 }
 
 /* ==========================================================================
-   16. Logo data
+   17. Logo data
    The logo is embedded so the theme works from a single file. To use your
    own, override the two variables with url("...") values pointing at images
    you host: a wordmark about 3.4 times wider than tall, and a square icon.

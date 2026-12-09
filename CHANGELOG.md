@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-09
+
+### Added
+
+- Detail pages: full-page backdrop, blurred and dimmed, controlled by the new `--neon-backdrop-blur` and `--neon-backdrop-dim` variables. The TV layout skips the blur.
+- Title ribbon as a dark band between two neon lines, glowing title, framed poster.
+- Action buttons as outlined discs, with Play as a filled chamfered button; played state in red and favourite in amber.
+- Amber tagline, display font on detail labels and ratings.
+- Episode lists: framed thumbnails, display font titles, and a blue bar with a light tint on hover.
+
 ## [0.5.0] - 2026-12-09
 
 ### Added
@@ -57,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Approved static design mockups for every area of the interface.
 - GitHub Pages site skeleton in `docs/`.
 
+[0.6.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.6.0
 [0.5.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.5.0
 [0.4.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.4.0
 [0.3.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.3.0

@@ -1,6 +1,6 @@
 {
   "name": "jellyfin-neon-grid",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Cyberpunk neon CSS theme for the Jellyfin web client",
   "private": true,
   "license": "MIT",
