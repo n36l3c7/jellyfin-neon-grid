@@ -149,3 +149,43 @@ th {
   color: var(--neon-muted);
   font-size: 0.9rem;
 }
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -8px;
+}
+
+.gallery figure {
+  width: 50%;
+  margin: 0;
+  padding: 8px;
+}
+
+.gallery-phone figure {
+  width: 33.33%;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(61, 155, 255, 0.3);
+  border-radius: 6px;
+}
+
+.gallery figcaption {
+  margin-top: 6px;
+  color: var(--neon-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  .gallery figure {
+    width: 100%;
+  }
+
+  .gallery-phone figure {
+    width: 50%;
+  }
+}

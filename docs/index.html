@@ -25,7 +25,7 @@
   <p>A cyberpunk neon CSS theme for the Jellyfin web client.</p>
 
   <p class="note">
-    The project is feature complete. Version 0.9.0 covers every area of the client and adds the mobile and TV polish. The next release is 1.0.0, which freezes the public variables.
+    Stable. Version 1.0.0 covers every area of the web client in the Modern and Legacy layouts, on desktop, mobile and TV, and freezes the public <code>--neon-*</code> variables.
   </p>
 
   <h2 id="overview">Overview</h2>
@@ -40,12 +40,66 @@
     so the artwork stays readable. The glitch is skipped when the system asks for reduced motion.
   </p>
 
+  <h2 id="gallery">Gallery</h2>
+  <p>Screenshots of Jellyfin 12.4 with a test library. The first pair shows the same page before and after.</p>
+  <div class="gallery">
+    <figure>
+      <a href="assets/screenshots/home-stock.jpg"><img src="assets/screenshots/home-stock.jpg" alt="Home page with the stock dark theme" loading="lazy"></a>
+      <figcaption>Home, stock dark theme</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/screenshots/home.jpg"><img src="assets/screenshots/home.jpg" alt="Home page with the Neon Grid theme" loading="lazy"></a>
+      <figcaption>Home, Neon Grid</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/screenshots/login.jpg"><img src="assets/screenshots/login.jpg" alt="Login page with a framed panel over the grid" loading="lazy"></a>
+      <figcaption>Login</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/screenshots/library.jpg"><img src="assets/screenshots/library.jpg" alt="Movie library with one card under the pointer" loading="lazy"></a>
+      <figcaption>Library, with a card under the pointer</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/screenshots/detail.jpg"><img src="assets/screenshots/detail.jpg" alt="Movie detail page over a blurred backdrop" loading="lazy"></a>
+      <figcaption>Detail page</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/screenshots/menu.jpg"><img src="assets/screenshots/menu.jpg" alt="Context menu of a movie" loading="lazy"></a>
+      <figcaption>Context menu</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/screenshots/dialog.jpg"><img src="assets/screenshots/dialog.jpg" alt="Confirmation dialog with a red delete button" loading="lazy"></a>
+      <figcaption>Confirmation dialog</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/screenshots/tv-home.jpg"><img src="assets/screenshots/tv-home.jpg" alt="Home page in the TV layout" loading="lazy"></a>
+      <figcaption>Home, TV layout</figcaption>
+    </figure>
+  </div>
+  <div class="gallery gallery-phone">
+    <figure>
+      <a href="assets/screenshots/mobile-home.jpg"><img src="assets/screenshots/mobile-home.jpg" alt="Home page on a phone" loading="lazy"></a>
+      <figcaption>Home, phone</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/screenshots/mobile-library.jpg"><img src="assets/screenshots/mobile-library.jpg" alt="Movie library on a phone" loading="lazy"></a>
+      <figcaption>Library, phone</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/screenshots/mobile-detail.jpg"><img src="assets/screenshots/mobile-detail.jpg" alt="Movie detail page on a phone" loading="lazy"></a>
+      <figcaption>Detail page, phone</figcaption>
+    </figure>
+  </div>
+
   <h2 id="installation">Installation</h2>
   <p>Use one of the two methods below.</p>
   <h3>Import from jsDelivr</h3>
   <p>In <strong>Dashboard &gt; Branding &gt; Custom CSS</strong>, enter one line:</p>
-  <pre><code>@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/jellyfin-neon.css");</code></pre>
-  <p><code>@0</code> follows the latest pre-release. It becomes <code>@1</code> when 1.0.0 is out.</p>
+  <pre><code>@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/jellyfin-neon.css");</code></pre>
+  <p>
+    <code>@1</code> follows the latest 1.x release. Pin an exact version, for example <code>@1.0.0</code>, to stay on
+    it.
+  </p>
   <h3>Paste the stylesheet</h3>
   <p>Copy the whole content of <code>jellyfin-neon.css</code> into the same field.</p>
   <p>
@@ -76,7 +130,7 @@
     The theme is customised by overriding <code>--neon-*</code> custom properties on <code>:root</code>, placed after
     the import line or after the pasted stylesheet. This example changes the accent to cyan:
   </p>
-  <pre><code>@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/jellyfin-neon.css");
+  <pre><code>@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/jellyfin-neon.css");
 
 :root {
   --neon-accent-rgb: 0, 229, 255;
@@ -90,8 +144,8 @@
 
   <h2 id="reference">Reference</h2>
   <p>
-    The public interface of the theme is its set of <code>--neon-*</code> custom properties. Renaming or removing one
-    is a breaking change and bumps the major version.
+    The public interface of the theme is its set of <code>--neon-*</code> custom properties, frozen since 1.0.0.
+    Renaming or removing one is a breaking change and bumps the major version.
   </p>
   <table>
     <thead>

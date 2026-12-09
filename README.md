@@ -3,16 +3,21 @@
 A cyberpunk neon CSS theme for the Jellyfin web client.
 
 [![Lint](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml/badge.svg)](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml)
-![Version](https://img.shields.io/badge/version-0.9.0-3d9bff)
+![Version](https://img.shields.io/badge/version-1.0.0-3d9bff)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-ffb224)](LICENSE)
 
 Documentation: <https://n36l3c7.github.io/jellyfin-neon-grid/>
 
+![Home page with the Neon Grid theme](docs/assets/screenshots/home.jpg)
+
+More screenshots are in the
+[gallery](https://n36l3c7.github.io/jellyfin-neon-grid/#gallery).
+
 ## Status
 
-The project is feature complete. Version 0.9.0 covers every area of the client
-and adds the mobile and TV polish. The next release is 1.0.0, which freezes
-the public variables.
+Stable. Version 1.0.0 covers every area of the web client in the Modern and
+Legacy layouts, on desktop, mobile and TV, and freezes the public `--neon-*`
+variables.
 Progress is tracked in the [changelog](CHANGELOG.md).
 
 ## What it is
@@ -44,10 +49,11 @@ Use one of the two methods, in **Dashboard > Branding > Custom CSS**:
 1. Import the theme from jsDelivr with a single line:
 
    ```css
-   @import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/jellyfin-neon.css");
+   @import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/jellyfin-neon.css");
    ```
 
-   `@0` follows the latest pre-release. It becomes `@1` when 1.0.0 is out.
+   `@1` follows the latest 1.x release. Pin an exact version, for example
+   `@1.0.0`, to stay on it.
 
 2. Or paste the whole content of [`jellyfin-neon.css`](jellyfin-neon.css).
 
@@ -64,7 +70,7 @@ dashboard keeps its stock look.
 Import the theme and change the accent colour, all in the Custom CSS field:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/jellyfin-neon.css");
+@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/jellyfin-neon.css");
 
 :root {
   --neon-accent-rgb: 0, 229, 255;
@@ -72,15 +78,15 @@ Import the theme and change the accent colour, all in the Custom CSS field:
 }
 ```
 
-To preview the finished design before it is fully implemented, open any file
-in [`mockups/`](mockups/) in a browser, starting with
-`mockups/02-header-home-drawer.html`.
+The static mockups the design was approved on are in [`mockups/`](mockups/);
+open any of them in a browser.
 
 ## Configuration
 
 The theme is customised by overriding `--neon-*` custom properties on
-`:root`, after the import line or after the pasted stylesheet. Renaming or
-removing one of these properties is a breaking change.
+`:root`, after the import line or after the pasted stylesheet. The set is
+frozen since 1.0.0: renaming or removing one of these properties is a
+breaking change and bumps the major version.
 
 | Property | Default | Purpose |
 | --- | --- | --- |
@@ -166,7 +172,7 @@ Repository layout:
 | `assets/logo/` | Logo used by the theme |
 | `assets/library/` | Library thumbnails that set the visual reference |
 | `mockups/` | Approved static design mockups |
-| `docs/` | GitHub Pages site |
+| `docs/` | GitHub Pages site, with the screenshots of the gallery |
 | `scripts/` | Test server setup: media generation, server configuration, theme install |
 | `tests/` | Screenshot suite |
 
