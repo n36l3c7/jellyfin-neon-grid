@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-09
+
+### Added
+
+- Dialogs on the surface colour with a neon border and a soft glow, a darker page dim, and ruled headers and footers. Full-screen dialogs stay unframed.
+- Action sheets and context menus: accent tint with a left bar on hover, accent check on the selected entry, red delete entry, restyled radio buttons.
+- Menus, popovers, dialogs and tooltips of the Modern layout, matching the Legacy ones.
+- Toasts with an accent border.
+- Screenshot suite: library filter, detail menu, confirmation dialog and metadata editor.
+
 ## [0.7.0] - 2026-12-09
 
 ### Added
@@ -75,6 +85,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Approved static design mockups for every area of the interface.
 - GitHub Pages site skeleton in `docs/`.
 
+[0.8.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.8.0
 [0.7.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.7.0
 [0.6.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.6.0
 [0.5.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.5.0

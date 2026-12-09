@@ -60,10 +60,43 @@ async function clickFirstVisible(page, selectors) {
   return false;
 }
 
+// Dialogs trap the pointer, so each one is dismissed before the next shot.
+async function closeDialogs(page) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (!(await page.locator('.dialogContainer, .MuiPopover-root:not(.MuiModal-hidden)').count())) {
+      return;
+    }
+    const cancelled = await clickFirstVisible(page, ['.dialogContainer .button-cancel', '.dialogContainer .btnCancel']);
+    if (!cancelled) {
+      await page.keyboard.press('Escape');
+    }
+    await page.waitForTimeout(700);
+    if (await page.locator('.dialogContainer').count()) {
+      await page.goBack().catch(() => {});
+      await page.waitForTimeout(900);
+    }
+  }
+}
+
 // Each shot: name, optional filter on the configuration, and a function that
 // brings the page to the state to capture. Returning false skips the shot.
 function buildShots(baseUrl, ids, config) {
   const detail = (id) => `/details?id=${id}&serverId=${ids.server}`;
+  // Opens the context menu of the movie detail page and, optionally, one of its entries.
+  const detailMenu = async (page, entry) => {
+    await open(page, baseUrl, detail(ids.movie), '.itemName, .detailPagePrimaryContainer');
+    if (!(await clickFirstVisible(page, ['.btnMoreCommands']))) {
+      return false;
+    }
+    await page.waitForTimeout(900);
+    if (entry) {
+      if (!(await clickFirstVisible(page, [`.actionSheetMenuItem[data-id="${entry}"]`]))) {
+        return false;
+      }
+      await page.waitForTimeout(1800);
+    }
+    return true;
+  };
   const movies = `/movies?topParentId=${ids.movieLibrary}&collectionType=movies`;
   // The legacy and TV layouts open the collections library as a plain list.
   const collections = config.legacy
@@ -124,6 +157,19 @@ function buildShots(baseUrl, ids, config) {
     { name: 'detail-series', full: true, run: (page) => open(page, baseUrl, detail(ids.series), '.itemName, .detailPagePrimaryContainer') },
     { name: 'detail-season', full: true, run: (page) => open(page, baseUrl, detail(ids.season), '.listItem, .card') },
     { name: 'detail-collection', full: true, run: (page) => open(page, baseUrl, detail(ids.collection), '.itemName, .detailPagePrimaryContainer') },
+    {
+      name: 'library-filter',
+      run: async (page) => {
+        await open(page, baseUrl, movies, '.card');
+        const opened = await clickFirstVisible(page, ['.btnFilter', 'button[title="Filtro"]']);
+        await page.waitForTimeout(1200);
+        return opened;
+      },
+      after: closeDialogs
+    },
+    { name: 'detail-menu', run: (page) => detailMenu(page), after: closeDialogs },
+    { name: 'dialog-confirm', run: (page) => detailMenu(page, 'delete'), after: closeDialogs },
+    { name: 'dialog-editor', run: (page) => detailMenu(page, 'edit'), after: closeDialogs },
     { name: 'search', run: (page) => open(page, baseUrl, '/search?query=alien', '.card') },
     { name: 'settings-menu', run: (page) => open(page, baseUrl, '/mypreferencesmenu', '#myPreferencesMenuPage') },
     { name: 'settings-display', full: true, run: (page) => open(page, baseUrl, `/mypreferencesdisplay?userId=${ids.user}`, 'select, [role="combobox"]') },

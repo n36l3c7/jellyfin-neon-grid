@@ -34,8 +34,9 @@
  *  16. Sliders
  *  17. Video player
  *  18. Now playing bar and queue
- *  19. Reduced motion
- *  20. Logo data
+ *  19. Dialogs, menus and toasts
+ *  20. Reduced motion
+ *  21. Logo data
  */
 
 /* ==========================================================================
@@ -1426,7 +1427,229 @@ h1.parentName {
 }
 
 /* ==========================================================================
-   19. Reduced motion
+   19. Dialogs, menus and toasts
+   ========================================================================== */
+
+.dialogBackdropOpened {
+  opacity: 0.66;
+}
+
+.dialogContainer .dialog {
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  border-radius: var(--neon-radius);
+  color: var(--neon-text);
+  background-color: var(--neon-surface);
+  box-shadow: 0 0 28px rgba(var(--neon-accent-rgb), 0.2), 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Dialogs that fill the screen have no edge to frame. */
+.dialogContainer .dialog-fullscreen {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 80em), (max-height: 45em) {
+  .dialogContainer .dialog-fixedSize,
+  .dialogContainer .dialog-fullscreen-lowres {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.dialog .formDialogHeader:not(.formDialogHeader-clear) {
+  border-bottom: 1px solid rgba(var(--neon-accent-rgb), 0.3);
+  background-color: var(--neon-surface);
+}
+
+.dialog .formDialogFooter:not(.formDialogFooter-clear) {
+  border-top: 1px solid rgba(var(--neon-accent-rgb), 0.3);
+  background-color: var(--neon-surface);
+}
+
+.layout-tv .dialog .formDialogFooter:not(.formDialogFooter-clear) {
+  border-top: 0;
+  background-color: transparent;
+}
+
+.dialog .collapseContent {
+  background-color: transparent;
+}
+
+.dialogContentInner > .text {
+  color: var(--neon-muted);
+}
+
+.emby-collapsible-button {
+  border-color: rgba(var(--neon-accent-rgb), 0.18);
+}
+
+/* Radio buttons */
+.mdl-radio__circles {
+  color: var(--neon-muted);
+}
+
+.mdl-radio__button:checked + .mdl-radio__circles,
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg .mdl-radio__inner-circle,
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg .mdl-radio__outer-circle {
+  color: var(--neon-accent);
+}
+
+/* Action sheets and context menus */
+.actionSheetTitle {
+  font-family: var(--neon-font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.actionSheetText {
+  color: var(--neon-muted);
+}
+
+.actionsheetDivider {
+  background: rgba(var(--neon-accent-rgb), 0.18);
+}
+
+.actionSheetMenuItem .actionSheetItemText {
+  font-family: var(--neon-font-body);
+  font-size: 100%;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.actionsheetMenuItemIcon {
+  color: var(--neon-muted);
+}
+
+.actionSheetMenuItem:hover,
+.actionSheetMenuItem:focus {
+  background-color: rgba(var(--neon-accent-rgb), 0.12);
+  box-shadow: inset 3px 0 0 var(--neon-accent);
+}
+
+.actionSheetMenuItem:hover .actionsheetMenuItemIcon,
+.actionSheetMenuItem:focus .actionsheetMenuItemIcon,
+.actionsheetMenuItemIcon.check {
+  color: var(--neon-accent);
+}
+
+/* The TV layout fills the focused entry with the accent colour. */
+.layout-tv .actionSheetMenuItem:focus {
+  box-shadow: none;
+}
+
+.layout-tv .actionSheetMenuItem:focus .actionsheetMenuItemIcon {
+  color: inherit;
+}
+
+.actionSheetMenuItem .secondary {
+  color: var(--neon-muted);
+}
+
+.actionSheetMenuItem[data-id="delete"],
+.actionSheetMenuItem[data-id="delete"] .actionsheetMenuItemIcon,
+.actionSheetMenuItem[data-id="cancelrecording"],
+.actionSheetMenuItem[data-id="cancelrecording"] .actionsheetMenuItemIcon {
+  color: var(--neon-red);
+}
+
+.actionSheetMenuItem[data-id="delete"]:hover,
+.actionSheetMenuItem[data-id="delete"]:focus {
+  background-color: rgba(var(--neon-red-rgb), 0.12);
+  box-shadow: inset 3px 0 0 var(--neon-red);
+}
+
+/* Toasts */
+.toast {
+  border: 1px solid var(--neon-accent);
+  border-radius: 4px;
+  color: var(--neon-text);
+  background: var(--neon-surface-2);
+  box-shadow: 0 0 14px rgba(var(--neon-accent-rgb), 0.3);
+}
+
+/* Menus, popovers and dialogs of the Modern layout */
+.MuiPopover-root .MuiPopover-paper,
+.MuiDialog-root .MuiDialog-paper {
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  border-radius: var(--neon-radius);
+  color: var(--neon-text);
+  background-color: var(--neon-surface);
+  background-image: none;
+  box-shadow: 0 0 28px rgba(var(--neon-accent-rgb), 0.2), 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+.MuiDialog-root .MuiBackdrop-root:not(.MuiBackdrop-invisible) {
+  background-color: rgba(0, 0, 0, 0.66);
+}
+
+.MuiDialog-root .MuiDialogTitle-root {
+  font-family: var(--neon-font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.MuiDialog-root .MuiDialogContentText-root {
+  color: var(--neon-muted);
+}
+
+.MuiPopover-paper .MuiMenuItem-root:hover,
+.MuiPopover-paper .MuiMenuItem-root.Mui-focusVisible {
+  background-color: rgba(var(--neon-accent-rgb), 0.12);
+  box-shadow: inset 3px 0 0 var(--neon-accent);
+}
+
+.MuiPopover-paper .MuiMenuItem-root.Mui-selected {
+  color: var(--neon-accent);
+  background-color: rgba(var(--neon-accent-rgb), 0.12);
+}
+
+.MuiPopover-paper .MuiListItemIcon-root {
+  color: var(--neon-muted);
+}
+
+.MuiPopover-paper .MuiMenuItem-root:hover .MuiListItemIcon-root,
+.MuiPopover-paper .MuiMenuItem-root.Mui-selected .MuiListItemIcon-root {
+  color: var(--neon-accent);
+}
+
+.MuiPopover-paper .MuiDivider-root {
+  border-color: rgba(var(--neon-accent-rgb), 0.18);
+}
+
+.MuiPopover-paper .MuiListSubheader-root {
+  color: var(--neon-amber);
+  background-color: var(--neon-surface);
+  font-family: var(--neon-font-display);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.MuiPopover-paper .MuiAccordion-root {
+  background-color: transparent;
+  background-image: none;
+}
+
+.MuiPopover-paper .MuiAccordion-root::before {
+  background-color: rgba(var(--neon-accent-rgb), 0.18);
+}
+
+.MuiPopover-paper .MuiAccordionSummary-root:hover {
+  background-color: rgba(var(--neon-accent-rgb), 0.12);
+}
+
+.MuiTooltip-popper .MuiTooltip-tooltip {
+  border: 1px solid var(--neon-line);
+  color: var(--neon-text);
+  background-color: var(--neon-surface-2);
+}
+
+/* ==========================================================================
+   20. Reduced motion
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1454,7 +1677,7 @@ h1.parentName {
 }
 
 /* ==========================================================================
-   20. Logo data
+   21. Logo data
    The logo is embedded so the theme works from a single file. To use your
    own, override the two variables with url("...") values pointing at images
    you host: a wordmark about 3.4 times wider than tall, and a square icon.
