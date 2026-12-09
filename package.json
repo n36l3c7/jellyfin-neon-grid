@@ -1,15 +1,23 @@
 {
   "name": "jellyfin-neon-grid",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cyberpunk neon CSS theme for the Jellyfin web client",
   "private": true,
   "license": "MIT",
   "scripts": {
     "lint": "stylelint \"*.css\" \"docs/**/*.css\" --allow-empty-input",
-    "test": "npm run lint"
+    "test": "npm run lint",
+    "media": "node scripts/make-media.mjs",
+    "server:up": "docker compose up -d",
+    "server:setup": "node scripts/setup-server.mjs",
+    "server:down": "docker compose down",
+    "theme:apply": "node scripts/apply-theme.mjs",
+    "theme:clear": "node scripts/apply-theme.mjs --clear",
+    "screenshots": "node tests/screenshots.mjs"
   },
   "devDependencies": {
     "stylelint": "^16.0.0",
-    "stylelint-config-standard": "^36.0.0"
+    "stylelint-config-standard": "^36.0.0",
+    "playwright": "^1.50.0"
   }
 }
