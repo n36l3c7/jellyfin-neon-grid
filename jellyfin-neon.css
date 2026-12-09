@@ -31,8 +31,11 @@
  *  13. Home and login background
  *  14. Login
  *  15. Detail pages
- *  16. Reduced motion
- *  17. Logo data
+ *  16. Sliders
+ *  17. Video player
+ *  18. Now playing bar and queue
+ *  19. Reduced motion
+ *  20. Logo data
  */
 
 /* ==========================================================================
@@ -1254,7 +1257,176 @@ h1.parentName {
 }
 
 /* ==========================================================================
-   16. Reduced motion
+   16. Sliders
+   Accent for volume and settings sliders, red for anything that shows
+   playback position.
+   ========================================================================== */
+
+.mdl-slider {
+  color: var(--neon-accent);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+  background: var(--neon-accent);
+  box-shadow: 0 0 8px var(--neon-accent);
+}
+
+.mdl-slider::-moz-range-thumb {
+  background: var(--neon-accent);
+  box-shadow: 0 0 8px var(--neon-accent);
+}
+
+.mdl-slider-background-flex {
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mdl-slider-background-upper {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.mdl-slider-background-lower {
+  background-color: var(--neon-accent);
+}
+
+.osdPositionSlider,
+.nowPlayingBarPositionSlider,
+.nowPlayingPositionSlider {
+  color: var(--neon-red);
+}
+
+.osdPositionSlider::-webkit-slider-thumb,
+.nowPlayingBarPositionSlider::-webkit-slider-thumb,
+.nowPlayingPositionSlider::-webkit-slider-thumb {
+  background: var(--neon-red);
+  box-shadow: 0 0 8px var(--neon-red), 0 0 18px rgba(var(--neon-red-rgb), 0.6);
+}
+
+.osdPositionSlider::-moz-range-thumb,
+.nowPlayingBarPositionSlider::-moz-range-thumb,
+.nowPlayingPositionSlider::-moz-range-thumb {
+  background: var(--neon-red);
+  box-shadow: 0 0 8px var(--neon-red), 0 0 18px rgba(var(--neon-red-rgb), 0.6);
+}
+
+.osdPositionSlider ~ .mdl-slider-background-flex-container .mdl-slider-background-lower,
+.nowPlayingBarPositionSlider ~ .mdl-slider-background-flex-container .mdl-slider-background-lower,
+.nowPlayingPositionSlider ~ .mdl-slider-background-flex-container .mdl-slider-background-lower {
+  background-color: var(--neon-red);
+}
+
+/* Chapter ticks */
+.sliderMarker.unwatched {
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.sliderMarker.watched {
+  background-color: var(--neon-red);
+}
+
+/* Time bubble shown while seeking */
+.sliderBubble {
+  border: 1px solid var(--neon-line);
+  border-radius: var(--neon-radius);
+  color: var(--neon-text);
+  background: var(--neon-surface);
+  box-shadow: 0 0 14px rgba(var(--neon-accent-rgb), 0.2);
+}
+
+.sliderBubbleText {
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   17. Video player
+   ========================================================================== */
+
+/* Top bar: only a fade, no line, so nothing frames the picture */
+.skinHeader.osdHeader {
+  border-bottom: 0;
+  background-color: transparent;
+  background-image: linear-gradient(rgba(7, 7, 13, 0.85), rgba(7, 7, 13, 0));
+  animation: none;
+}
+
+.videoOsdBottom {
+  background-image: linear-gradient(0deg, rgba(7, 7, 13, 0.92), rgba(7, 7, 13, 0));
+}
+
+.osdTextContainer,
+.osdTimeText {
+  font-family: var(--neon-font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.videoOsdBottom .btnPause {
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.8);
+  background-color: rgba(7, 7, 13, 0.55);
+  box-shadow: 0 0 12px rgba(var(--neon-accent-rgb), 0.35);
+}
+
+.skip-button {
+  border-radius: 0;
+  color: var(--neon-on-accent);
+  background-color: var(--neon-accent);
+  font-family: var(--neon-font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  clip-path: var(--neon-chamfer-shape);
+}
+
+.upNextDialog {
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  border-radius: var(--neon-radius);
+  background: rgba(14, 15, 26, 0.94);
+  box-shadow: 0 0 18px rgba(var(--neon-accent-rgb), 0.2);
+}
+
+/* ==========================================================================
+   18. Now playing bar and queue
+   ========================================================================== */
+
+.nowPlayingBar {
+  border-top: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  color: var(--neon-text);
+  background: var(--neon-surface);
+  box-shadow: 0 0 14px rgba(var(--neon-accent-rgb), 0.22);
+}
+
+.nowPlayingBarText {
+  font-family: var(--neon-font-display);
+  font-size: 100%;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.nowPlayingBarText a {
+  color: var(--neon-text);
+}
+
+.nowPlayingBarSecondaryText,
+.nowPlayingBarSecondaryText a {
+  color: var(--neon-muted);
+  font-family: var(--neon-font-body);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.nowPlayingBarCurrentTime {
+  color: var(--neon-muted);
+  font-family: var(--neon-font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.playlistSectionButton {
+  color: var(--neon-text);
+  background: transparent;
+}
+
+/* ==========================================================================
+   19. Reduced motion
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1275,10 +1447,14 @@ h1.parentName {
   .card-hoverable:hover .cardScalable > .cardContent {
     animation: none;
   }
+
+  .mdl-slider::-webkit-slider-thumb {
+    transition: none;
+  }
 }
 
 /* ==========================================================================
-   17. Logo data
+   20. Logo data
    The logo is embedded so the theme works from a single file. To use your
    own, override the two variables with url("...") values pointing at images
    you host: a wordmark about 3.4 times wider than tall, and a square icon.
