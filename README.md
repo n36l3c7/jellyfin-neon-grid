@@ -3,17 +3,17 @@
 A cyberpunk neon CSS theme for the Jellyfin web client.
 
 [![Lint](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml/badge.svg)](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml)
-![Version](https://img.shields.io/badge/version-0.2.0-3d9bff)
+![Version](https://img.shields.io/badge/version-0.3.0-3d9bff)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-ffb224)](LICENSE)
 
 Documentation: <https://n36l3c7.github.io/jellyfin-neon-grid/>
 
 ## Status
 
-The project is under construction. Version 0.2.0 contains the repository
-scaffolding, the assets, the approved design mockups and the local test
-environment. The theme stylesheet itself arrives in 0.3.0; until then there is
-nothing to install on a server.
+The project is under construction. Version 0.3.0 ships the foundation of the
+theme: palette, fonts, logo, buttons and form fields. Cards, header, detail
+pages, player and dialogs follow in the next releases, so for now the result
+is a recoloured Jellyfin rather than the finished design.
 Progress is tracked in the [changelog](CHANGELOG.md).
 
 ## What it is
@@ -36,26 +36,80 @@ other theme.
 
 ## Installation
 
-Available from version 0.3.0. Two methods will be supported:
+Use one of the two methods, in **Dashboard > Branding > Custom CSS**:
 
-1. Paste the whole stylesheet into **Dashboard > Branding > Custom CSS**.
-2. Import it from jsDelivr with a single line in the same field:
+1. Import the theme from jsDelivr with a single line:
 
    ```css
-   @import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/jellyfin-neon.css");
+   @import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/jellyfin-neon.css");
    ```
+
+   `@0` follows the latest pre-release. It becomes `@1` when 1.0.0 is out.
+
+2. Or paste the whole content of [`jellyfin-neon.css`](jellyfin-neon.css).
+
+Save, then reload the client with a hard refresh.
+
+The theme loads the Rajdhani font from jsDelivr in both cases. Without
+network access to jsDelivr the titles fall back to the system font.
+
+Jellyfin does not apply custom CSS to the administration dashboard, so the
+dashboard keeps its stock look.
 
 ## Quickstart
 
-Open any file in [`mockups/`](mockups/) in a browser to see the approved
-design. Each page is static HTML and has an options panel for the variants
-that were considered. Start with `mockups/02-header-home-drawer.html`.
+Import the theme and change the accent colour, all in the Custom CSS field:
+
+```css
+@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/jellyfin-neon.css");
+
+:root {
+  --neon-accent-rgb: 0, 229, 255;
+  --neon-accent-channels: 0 229 255;
+}
+```
+
+To preview the finished design before it is fully implemented, open any file
+in [`mockups/`](mockups/) in a browser, starting with
+`mockups/02-header-home-drawer.html`.
 
 ## Configuration
 
-The theme will be recoloured from a small set of `--neon-*` custom properties
-declared on `:root`. The reference is published together with the stylesheet
-in 0.3.0. Renaming or removing one of these properties is a breaking change.
+The theme is customised by overriding `--neon-*` custom properties on
+`:root`, after the import line or after the pasted stylesheet. Renaming or
+removing one of these properties is a breaking change.
+
+| Property | Default | Purpose |
+| --- | --- | --- |
+| `--neon-bg` | `#07070d` | Page background. |
+| `--neon-surface` | `#0e0f1a` | Panels, header, drawer, dialogs. |
+| `--neon-surface-2` | `#161829` | Raised controls: buttons, fields. |
+| `--neon-text` | `#eef1ff` | Main text. |
+| `--neon-muted` | `#9aa3c7` | Secondary text, labels, descriptions. |
+| `--neon-accent-rgb` | `61, 155, 255` | Interaction and focus colour, as comma-separated RGB. |
+| `--neon-accent-channels` | `61 155 255` | The same colour, space-separated. Keep it in sync with --neon-accent-rgb. |
+| `--neon-red-rgb` | `255, 59, 92` | Progress, played state, badges, destructive actions. |
+| `--neon-amber-rgb` | `255, 178, 36` | Favourites, ratings, section markers. |
+| `--neon-on-accent` | `#07070d` | Text and icons on an accent-coloured surface. |
+| `--neon-radius` | `6px` | Corner radius of cards and images. |
+| `--neon-chamfer` | `8px` | Size of the cut corner on filled buttons. |
+| `--neon-glitch-time` | `0.4s` | Duration of the card hover glitch. |
+| `--neon-font-display` | `"Rajdhani", ...` | Titles, buttons, labels. |
+| `--neon-font-body` | `"Noto Sans", ...` | Body text. |
+| `--neon-logo` | `embedded image` | Wordmark logo, as a url("...") value. |
+| `--neon-logo-icon` | `embedded image` | Square logo icon, as a url("...") value. |
+
+To replace the logo, point both logo properties at images you host:
+
+```css
+:root {
+  --neon-logo: url("https://example.com/wordmark.png");
+  --neon-logo-icon: url("https://example.com/icon.png");
+}
+```
+
+The embedded logo is regenerated from `assets/logo/embedded/` with
+`npm run logo:embed`.
 
 ## Development
 
