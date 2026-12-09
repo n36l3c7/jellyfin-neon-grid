@@ -3,17 +3,17 @@
 A cyberpunk neon CSS theme for the Jellyfin web client.
 
 [![Lint](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml/badge.svg)](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml)
-![Version](https://img.shields.io/badge/version-0.3.0-3d9bff)
+![Version](https://img.shields.io/badge/version-0.4.0-3d9bff)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-ffb224)](LICENSE)
 
 Documentation: <https://n36l3c7.github.io/jellyfin-neon-grid/>
 
 ## Status
 
-The project is under construction. Version 0.3.0 ships the foundation of the
-theme: palette, fonts, logo, buttons and form fields. Cards, header, detail
-pages, player and dialogs follow in the next releases, so for now the result
-is a recoloured Jellyfin rather than the finished design.
+The project is under construction. Version 0.4.0 covers the foundation
+(palette, fonts, logo, buttons, form fields) and the cards: frame, hover
+glitch, badges, progress, library pages and search. Header, home background,
+login, detail pages, player and dialogs follow in the next releases.
 Progress is tracked in the [changelog](CHANGELOG.md).
 
 ## What it is

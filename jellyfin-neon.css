@@ -24,8 +24,10 @@
  *   6. Logo
  *   7. Buttons
  *   8. Form fields
- *   9. Reduced motion
- *  10. Logo data
+ *   9. Cards
+ *  10. Libraries and search
+ *  11. Reduced motion
+ *  12. Logo data
  */
 
 /* ==========================================================================
@@ -258,7 +260,7 @@ a,
 /* ==========================================================================
    6. Logo
    Replaces the Jellyfin logo everywhere it is drawn. The images themselves
-   are the --neon-logo and --neon-logo-icon variables in section 10.
+   are the --neon-logo and --neon-logo-icon variables in the last section.
    ========================================================================== */
 
 .pageTitleWithDefaultLogo,
@@ -495,7 +497,241 @@ img[src*="icon-transparent"] {
 }
 
 /* ==========================================================================
-   9. Reduced motion
+   9. Cards
+   ========================================================================== */
+
+/* Frame: a thin resting line that brightens on hover. Nothing lifts or
+   zooms, and the cover is never darkened. */
+.cardBox:not(.visualCardBox) .cardScalable {
+  border-radius: var(--neon-radius);
+  box-shadow: 0 0 0 1px rgba(var(--neon-accent-rgb), 0.24);
+  transition: box-shadow 0.2s ease;
+}
+
+.cardBox:not(.visualCardBox) .cardPadder {
+  background-color: var(--neon-surface);
+  box-shadow: none;
+}
+
+.cardPadder .cardImageIcon {
+  color: rgba(var(--neon-accent-rgb), 0.3);
+}
+
+.visualCardBox,
+.paperList {
+  background-color: var(--neon-surface);
+  box-shadow: 0 0 0 1px rgba(var(--neon-accent-rgb), 0.24);
+}
+
+.defaultCardBackground1,
+.defaultCardBackground2,
+.defaultCardBackground3,
+.defaultCardBackground4,
+.defaultCardBackground5 {
+  color: var(--neon-muted);
+  background-color: var(--neon-surface-2);
+}
+
+.card:focus .cardBox:not(.visualCardBox) .cardScalable {
+  box-shadow: 0 0 0 2px var(--neon-accent), 0 0 12px rgba(var(--neon-accent-rgb), 0.4);
+}
+
+/* Titles under the cover */
+.cardText-first {
+  font-family: var(--neon-font-display);
+  font-size: 108%;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.cardText-secondary {
+  color: var(--neon-muted);
+}
+
+/* Hover overlay: a halo along the frame instead of the stock dark veil */
+.cardOverlayContainer {
+  border-radius: var(--neon-radius);
+  background: transparent;
+  box-shadow:
+    inset 0 0 30px rgba(var(--neon-accent-rgb), 0.5),
+    inset 0 0 4px rgba(var(--neon-accent-rgb), 0.6);
+}
+
+/* Overlay buttons: each on its own dark disc with a neon rim */
+.cardOverlayButton,
+.cardOverlayButton.paper-icon-button-light,
+.cardOverlayContainer > .cardOverlayFab-primary {
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.7);
+  border-radius: 50%;
+  color: var(--neon-text);
+  background-color: rgba(7, 7, 13, 0.72);
+}
+
+.cardOverlayButton-br {
+  right: 0.35em;
+  bottom: 0.35em;
+}
+
+[dir="rtl"] .cardOverlayButton-br {
+  right: auto;
+  left: 0.35em;
+}
+
+.cardOverlayButton-br > .cardOverlayButton {
+  width: 34px;
+  min-width: 0;
+  height: 34px;
+  margin-left: 5px;
+  padding: 0;
+  font-size: 14px;
+}
+
+.cardOverlayButton-br .MuiSvgIcon-root {
+  font-size: 20px;
+}
+
+.cardOverlayButtonIcon,
+.cardOverlayButtonIcon.material-icons {
+  background-color: transparent !important;
+}
+
+.cardOverlayButton-br .cardOverlayButtonIcon {
+  font-size: 1.3em !important;
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary:hover {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-hoverable:hover .cardBox:not(.visualCardBox) .cardScalable {
+    box-shadow: 0 0 0 1px var(--neon-accent), 0 0 10px rgba(var(--neon-accent-rgb), 0.28);
+  }
+
+  .cardOverlayButton.paper-icon-button-light:hover:not(:disabled),
+  .cardOverlayContainer > .cardOverlayFab-primary:hover {
+    color: var(--neon-on-accent);
+    background-color: var(--neon-accent);
+  }
+
+  /* Glitch: horizontal slices of the cover jump sideways, once, when the
+     pointer enters. Browsers that cannot load the filter skip the effect. */
+  .card-hoverable:hover .cardScalable > .cardContent {
+    animation: neon-slice-shift var(--neon-glitch-time) steps(1, end) 1;
+  }
+}
+
+@keyframes neon-slice-shift {
+  0% {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1' primitiveUnits='objectBoundingBox' color-interpolation-filters='sRGB'%3E%3CfeOffset in='SourceGraphic' dx='-0.06' dy='0' x='0' y='0.1' width='1' height='0.1' result='s0'/%3E%3CfeOffset in='SourceGraphic' dx='0.05' dy='0' x='0' y='0.64' width='1' height='0.1' result='s1'/%3E%3CfeMerge%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='s0'/%3E%3CfeMergeNode in='s1'/%3E%3C/feMerge%3E%3C/filter%3E%3C/svg%3E#f");
+  }
+
+  20% {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1' primitiveUnits='objectBoundingBox' color-interpolation-filters='sRGB'%3E%3CfeOffset in='SourceGraphic' dx='0.045' dy='0' x='0' y='0.52' width='1' height='0.08' result='s0'/%3E%3CfeOffset in='SourceGraphic' dx='-0.04' dy='0' x='0' y='0.18' width='1' height='0.08' result='s1'/%3E%3CfeMerge%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='s0'/%3E%3CfeMergeNode in='s1'/%3E%3C/feMerge%3E%3C/filter%3E%3C/svg%3E#f");
+  }
+
+  40% {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1' primitiveUnits='objectBoundingBox' color-interpolation-filters='sRGB'%3E%3CfeOffset in='SourceGraphic' dx='-0.035' dy='0' x='0' y='0.76' width='1' height='0.08' result='s0'/%3E%3CfeOffset in='SourceGraphic' dx='0.06' dy='0' x='0' y='0.4' width='1' height='0.08' result='s1'/%3E%3CfeMerge%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='s0'/%3E%3CfeMergeNode in='s1'/%3E%3C/feMerge%3E%3C/filter%3E%3C/svg%3E#f");
+  }
+
+  60% {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1' primitiveUnits='objectBoundingBox' color-interpolation-filters='sRGB'%3E%3CfeOffset in='SourceGraphic' dx='0.05' dy='0' x='0' y='0.3' width='1' height='0.06' result='s0'/%3E%3CfeOffset in='SourceGraphic' dx='-0.045' dy='0' x='0' y='0.04' width='1' height='0.08' result='s1'/%3E%3CfeMerge%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='s0'/%3E%3CfeMergeNode in='s1'/%3E%3C/feMerge%3E%3C/filter%3E%3C/svg%3E#f");
+  }
+
+  80% {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1' primitiveUnits='objectBoundingBox' color-interpolation-filters='sRGB'%3E%3CfeOffset in='SourceGraphic' dx='-0.02' dy='0' x='0' y='0.88' width='1' height='0.06' result='s0'/%3E%3CfeOffset in='SourceGraphic' dx='0.025' dy='0' x='0' y='0.58' width='1' height='0.06' result='s1'/%3E%3CfeMerge%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='s0'/%3E%3CfeMergeNode in='s1'/%3E%3C/feMerge%3E%3C/filter%3E%3C/svg%3E#f");
+  }
+
+  100% {
+    filter: none;
+  }
+}
+
+/* State on the overlay buttons: played in red, favourite in amber */
+.playstatebutton-icon-played {
+  color: var(--neon-red);
+}
+
+.ratingbutton-icon-withrating {
+  color: var(--neon-amber);
+}
+
+/* Badges: played tick and unplayed count, chamfered and red */
+.cardIndicators {
+  top: 6px;
+  right: 6px;
+}
+
+[dir="rtl"] .cardIndicators {
+  right: auto;
+  left: 6px;
+}
+
+.countIndicator,
+.playedIndicator {
+  border-radius: 0;
+  color: var(--neon-on-accent);
+  background: var(--neon-red);
+  box-shadow: none;
+  font-family: var(--neon-font-display);
+  font-weight: 700;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.countIndicator > svg,
+.playedIndicator > svg {
+  fill: var(--neon-on-accent);
+}
+
+/* Progress */
+.itemProgressBar,
+.itemLinearProgress {
+  background: rgba(7, 7, 13, 0.7);
+}
+
+.itemProgressBarForeground,
+.itemLinearProgress .MuiLinearProgress-bar {
+  background-color: var(--neon-red);
+  box-shadow: 0 0 6px rgba(var(--neon-red-rgb), 0.8);
+}
+
+/* ==========================================================================
+   10. Libraries and search
+   ========================================================================== */
+
+.alphaPickerButton {
+  color: var(--neon-muted);
+  font-family: var(--neon-font-display);
+  font-weight: 600;
+}
+
+.alphaPickerButton:hover {
+  color: var(--neon-accent);
+}
+
+.alphaPickerButton-selected {
+  color: var(--neon-text);
+  text-shadow: 0 0 8px var(--neon-accent), 0 0 18px rgba(var(--neon-accent-rgb), 0.5);
+}
+
+.listPaging,
+.paging {
+  color: var(--neon-muted);
+  font-family: var(--neon-font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.searchfields-icon {
+  color: var(--neon-accent);
+}
+
+.emby-scrollbuttons-button {
+  color: var(--neon-text);
+}
+
+/* ==========================================================================
+   11. Reduced motion
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -503,13 +739,20 @@ img[src*="icon-transparent"] {
   .MuiButton-root,
   .emby-input,
   .emby-textarea,
-  .emby-select-withcolor {
+  .emby-select-withcolor,
+  .cardScalable,
+  .cardOverlayContainer,
+  .cardOverlayButton {
     transition: none;
+  }
+
+  .card-hoverable:hover .cardScalable > .cardContent {
+    animation: none;
   }
 }
 
 /* ==========================================================================
-   10. Logo data
+   12. Logo data
    The logo is embedded so the theme works from a single file. To use your
    own, override the two variables with url("...") values pointing at images
    you host: a wordmark about 3.4 times wider than tall, and a square icon.
