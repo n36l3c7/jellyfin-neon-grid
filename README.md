@@ -3,16 +3,17 @@
 A cyberpunk neon CSS theme for the Jellyfin web client.
 
 [![Lint](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml/badge.svg)](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml)
-![Version](https://img.shields.io/badge/version-0.1.0-3d9bff)
+![Version](https://img.shields.io/badge/version-0.2.0-3d9bff)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-ffb224)](LICENSE)
 
 Documentation: <https://n36l3c7.github.io/jellyfin-neon-grid/>
 
 ## Status
 
-The project is under construction. Version 0.1.0 contains the repository
-scaffolding, the assets and the approved design mockups. The theme stylesheet
-itself arrives in 0.3.0; until then there is nothing to install on a server.
+The project is under construction. Version 0.2.0 contains the repository
+scaffolding, the assets, the approved design mockups and the local test
+environment. The theme stylesheet itself arrives in 0.3.0; until then there is
+nothing to install on a server.
 Progress is tracked in the [changelog](CHANGELOG.md).
 
 ## What it is
@@ -64,7 +65,37 @@ npm test
 ```
 
 `npm test` runs stylelint on the theme and on the documentation stylesheet.
-The screenshot suite against a local Docker Jellyfin is added in 0.2.0.
+
+### Local test server
+
+The theme is checked against a disposable Jellyfin 12.4 running in Docker.
+You need Docker with Compose, ffmpeg on `PATH` and Node.js 22 or later.
+
+```sh
+npm run media          # generate the placeholder library (24 movies, 5 shows)
+npm run server:up      # start Jellyfin on http://127.0.0.1:8097
+npm run server:setup   # first-run wizard, libraries, scan, watched states
+npx playwright install chromium
+```
+
+The media files are one short black clip copied under real titles, so the
+metadata providers fetch artwork and descriptions. The setup script needs
+internet access for that and takes a few minutes on the first run. The test
+user and its random password are written to `.env`. Everything the server
+stores lives in `.local/`. Neither is committed.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run theme:apply` | Install `jellyfin-neon.css` as the server custom CSS |
+| `npm run theme:clear` | Remove the custom CSS |
+| `npm run screenshots -- --label after` | Capture every key page into `.local/screenshots/after/` |
+| `npm run server:down` | Stop the container |
+
+The screenshot suite covers five configurations: the Modern and Legacy layouts
+on desktop (1920x1080) and phone (390x844), and the TV layout. Use
+`--only <text>` to capture the pages whose name contains the text and
+`--configs modern-desktop,tv` to limit the configurations. The suite reports
+the pages it could not capture; the images are reviewed by eye.
 
 Repository layout:
 
@@ -75,6 +106,8 @@ Repository layout:
 | `assets/library/` | Library thumbnails that set the visual reference |
 | `mockups/` | Approved static design mockups |
 | `docs/` | GitHub Pages site |
+| `scripts/` | Test server setup: media generation, server configuration, theme install |
+| `tests/` | Screenshot suite |
 
 Contributions are welcome through pull requests. Commit messages follow
 [Conventional Commits](https://www.conventionalcommits.org/) and the project

@@ -1,0 +1,13 @@
+# Local Jellyfin used only to test the theme. Everything it writes lives in
+# .local/, which is never committed.
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.4
+    container_name: neon-grid-jellyfin
+    ports:
+      - "127.0.0.1:8097:8096"
+    volumes:
+      - ./.local/config:/config
+      - ./.local/cache:/cache
+      - ./.local/media:/media:ro
+    restart: "no"
