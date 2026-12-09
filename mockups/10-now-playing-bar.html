@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid mockup 10: now playing bar</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/player.css">
+<style>
+.nowPlayingBar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 60;
+  background: rgba(14, 15, 26, 0.96);
+  border-top: 1px solid rgba(var(--neon-accent-rgb), 0.6);
+  box-shadow: 0 0 16px rgba(var(--neon-accent-rgb), 0.25);
+}
+/* Seek slider rides on the top edge of the bar */
+.nowPlayingBar .slider-seek { position: absolute; top: -9px; left: 0; right: 0; }
+.nowPlayingBar .slider-seek .track { border-radius: 0; }
+.nowPlayingBarTop { display: flex; align-items: center; height: 76px; padding: 0 16px; }
+.nowPlayingImage {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  margin-right: 14px;
+  border-radius: 4px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 0 1px rgba(var(--neon-accent-rgb), 0.4);
+}
+.nowPlayingBarText { min-width: 0; flex: 1 1 0; }
+.nowPlayingBarText .name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 1.1rem/1.3 var(--neon-font-display); letter-spacing: 0.04em; }
+.nowPlayingBarText .artist { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--neon-muted); font-size: 0.85rem; }
+.nowPlayingBarCenter { display: flex; flex: none; align-items: center; }
+.nowPlayingBarRight { display: flex; flex: 1 1 0; align-items: center; justify-content: flex-end; }
+.nowPlayingBarRight .osdTime { margin-right: 14px; color: var(--neon-muted); }
+.nowPlayingBarRight .slider-volume { width: 100px; margin: 0 12px 0 2px; }
+.nowPlayingBar .osdButton.primary { width: 46px; height: 46px; }
+.nowPlayingBar .osdButton.primary svg { width: 28px; height: 28px; }
+
+@media (max-width: 760px) {
+  .nowPlayingBar .optional { display: none; }
+  .nowPlayingBarTop { height: 66px; padding: 0 8px 0 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="backgroundContainer"></div>
+
+<main class="page-std">
+  <h2 class="sectionTitle">Continue Watching</h2>
+  <div class="itemsContainer scrollSlider backdrop" id="episodes"></div>
+  <h2 class="sectionTitle">Latest in Film <span data-icon="chevron"></span></h2>
+  <div class="itemsContainer scrollSlider portrait" id="movies"></div>
+  <h2 class="sectionTitle">Latest in Serie TV <span data-icon="chevron"></span></h2>
+  <div class="itemsContainer scrollSlider portrait" id="shows"></div>
+</main>
+
+<div class="nowPlayingBar">
+  <div class="sliderContainer slider-seek" style="--value:38%; --buffer:60%">
+    <div class="track"><div class="buffer"></div><div class="lower"></div></div>
+    <div class="thumb"></div>
+  </div>
+  <div class="nowPlayingBarTop">
+    <div class="nowPlayingImage" id="nowPlayingImage"></div>
+    <div class="nowPlayingBarText">
+      <div class="name">Mesa</div>
+      <div class="artist">Hans Zimmer, Benjamin Wallfisch - Blade Runner 2049 (Original Motion Picture Soundtrack)</div>
+    </div>
+    <div class="nowPlayingBarCenter">
+      <button type="button" class="osdButton optional" aria-label="Previous" data-icon="skipPrevious"></button>
+      <button type="button" class="osdButton primary" aria-label="Pause" data-icon="pause"></button>
+      <button type="button" class="osdButton" aria-label="Next" data-icon="skipNext"></button>
+    </div>
+    <div class="nowPlayingBarRight">
+      <span class="osdTime optional">1:52 / 4:51</span>
+      <button type="button" class="osdButton optional" aria-label="Volume" data-icon="volume"></button>
+      <div class="sliderContainer slider-volume optional" style="--value:65%">
+        <div class="track"><div class="lower"></div></div>
+        <div class="thumb"></div>
+      </div>
+      <button type="button" class="osdButton is-on optional" aria-label="Repeat (on)" data-icon="repeat"></button>
+      <button type="button" class="osdButton optional" aria-label="Shuffle" data-icon="shuffle"></button>
+      <button type="button" class="osdButton is-favourite" aria-label="Favourite (on)" data-icon="heart"></button>
+      <button type="button" class="osdButton" aria-label="Queue" data-icon="queue"></button>
+    </div>
+  </div>
+</div>
+
+<script src="shared/mock.js"></script>
+<script>
+(function () {
+  'use strict';
+  var mock = window.NeonMock;
+  mock.renderHeader(['Home', 'Favorites'], 0);
+  mock.fill('episodes', 'backdrop', mock.DATA.episodes);
+  mock.fill('movies', 'portrait', mock.DATA.movies);
+  mock.fill('shows', 'portrait', mock.DATA.shows);
+  document.getElementById('nowPlayingImage').style.backgroundImage =
+    mock.artwork({ title: '', untitled: true, c1: '#f08a24', c2: '#3a1466', c3: '#ffd166', style: 0 }, 300, 300);
+  mock.hydrateIcons();
+}());
+</script>
+</body>
+</html>

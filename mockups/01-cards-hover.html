@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid mockup 01: cards and hover</title>
+<style>
+/* Static design mockup. Markup mirrors the Jellyfin card structure
+   (.card > .cardBox > .cardScalable > .cardImageContainer + .cardOverlayContainer)
+   so the hover technique can be carried over to the theme unchanged. */
+
+@font-face { font-family: "Rajdhani"; font-weight: 500; font-display: swap; src: url("../assets/fonts/rajdhani-latin-500.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-weight: 600; font-display: swap; src: url("../assets/fonts/rajdhani-latin-600.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-weight: 700; font-display: swap; src: url("../assets/fonts/rajdhani-latin-700.woff2") format("woff2"); }
+
+:root {
+  --neon-bg: #07070d;
+  --neon-surface: #0e0f1a;
+  --neon-surface-2: #161829;
+  --neon-text: #eef1ff;
+  --neon-muted: #9aa3c7;
+  --neon-accent-rgb: 61, 155, 255;
+  --neon-accent: rgb(var(--neon-accent-rgb));
+  --neon-red-rgb: 255, 59, 92;
+  --neon-red: rgb(var(--neon-red-rgb));
+  --neon-amber-rgb: 255, 178, 36;
+  --neon-amber: rgb(var(--neon-amber-rgb));
+  --neon-radius: 6px;
+  --neon-chamfer: 8px;
+  --neon-glitch-time: 0.4s;
+  --neon-font-display: "Rajdhani", "Segoe UI", "Noto Sans", sans-serif;
+  --neon-font-body: "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--neon-bg); }
+body {
+  margin: 0;
+  color: var(--neon-text);
+  background: var(--neon-bg);
+  font-family: var(--neon-font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- Mockup chrome (not part of the theme) ---------- */
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  padding: 12px 24px 14px;
+  background: rgba(7, 7, 13, 0.94);
+  border-bottom: 1px solid rgba(var(--neon-accent-rgb), 0.55);
+  box-shadow: 0 0 14px rgba(var(--neon-accent-rgb), 0.18);
+}
+.controls h1 {
+  flex: 1 1 100%;
+  margin: 0 0 10px;
+  font: 700 1.25rem/1.2 var(--neon-font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.controls h1 small { color: var(--neon-muted); font-weight: 500; letter-spacing: 0.06em; }
+.group { margin: 0 22px 6px 0; }
+.group-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--neon-muted);
+  font: 600 0.72rem/1.2 var(--neon-font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.seg { display: flex; }
+.seg button {
+  margin-right: 4px;
+  padding: 5px 14px;
+  border: 0;
+  color: var(--neon-muted);
+  background: var(--neon-surface-2);
+  font: 700 0.85rem/1.4 var(--neon-font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(var(--neon-chamfer) 0, 100% 0, 100% calc(100% - var(--neon-chamfer)), calc(100% - var(--neon-chamfer)) 100%, 0 100%, 0 var(--neon-chamfer));
+}
+.seg button:hover { color: var(--neon-text); }
+.seg button[aria-pressed="true"] { color: #07070d; background: var(--neon-accent); }
+.seg button:focus-visible { outline: 2px solid var(--neon-text); outline-offset: 2px; }
+
+main { padding: 8px 24px 64px; max-width: 1500px; margin: 0 auto; }
+.hint { max-width: 80ch; margin: 18px 0 0; color: var(--neon-muted); }
+.hint strong { color: var(--neon-text); font-weight: 600; }
+
+/* ---------- Section titles ---------- */
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  margin: 34px 0 14px;
+  font: 700 1.3rem/1.2 var(--neon-font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.sectionTitle::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  background: var(--neon-amber);
+  box-shadow: 0 0 8px rgba(var(--neon-amber-rgb), 0.6);
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+}
+
+/* ---------- Card grid ---------- */
+.itemsContainer { display: grid; grid-gap: 22px 16px; }
+.itemsContainer.portrait { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.itemsContainer.backdrop { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+.card { outline: none; cursor: pointer; }
+.cardScalable {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--neon-radius);
+  background: var(--neon-surface);
+  transition: box-shadow 0.2s ease;
+}
+.portrait .cardPadder { padding-bottom: 150%; }
+.backdrop .cardPadder { padding-bottom: 56.25%; }
+.cardImageContainer {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.cardText {
+  margin-top: 7px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font: 600 1rem/1.3 var(--neon-font-display);
+  letter-spacing: 0.03em;
+}
+.cardText-secondary {
+  margin-top: 1px;
+  color: var(--neon-muted);
+  font: 400 0.8rem/1.3 var(--neon-font-body);
+  letter-spacing: 0;
+}
+
+/* Resting border: variant toggle */
+.rest-border .cardScalable { box-shadow: 0 0 0 1px rgba(var(--neon-accent-rgb), 0.24); }
+
+/* Indicators: chamfered badges, semantic red */
+.playedIndicator, .countIndicator {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  color: #07070d;
+  background: var(--neon-red);
+  font: 700 0.85rem/24px var(--neon-font-display);
+  text-align: center;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.playedIndicator svg { width: 14px; height: 14px; margin-top: 5px; fill: currentColor; }
+.itemProgressBar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  height: 4px;
+  background: rgba(7, 7, 13, 0.7);
+}
+.itemProgressBarForeground {
+  height: 100%;
+  background: var(--neon-red);
+  box-shadow: 0 0 6px rgba(var(--neon-red-rgb), 0.8);
+}
+
+/* ---------- Hover: overlay layer and buttons ---------- */
+.cardOverlayContainer {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.card:hover .cardOverlayContainer,
+.card:focus-within .cardOverlayContainer { opacity: 1; }
+
+/* Hover and focus border: thin line and a restrained halo. No lift, no zoom. */
+.card:hover .cardScalable {
+  box-shadow: 0 0 0 1px var(--neon-accent), 0 0 10px rgba(var(--neon-accent-rgb), 0.28);
+}
+.card:focus-visible .cardScalable {
+  box-shadow: 0 0 0 2px var(--neon-accent), 0 0 12px rgba(var(--neon-accent-rgb), 0.4);
+}
+
+/* Buttons sit on their own dark discs, so the cover needs no dark overlay */
+.cardOverlayButton, .cardOverlayFab-primary {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.7);
+  border-radius: 50%;
+  color: var(--neon-text);
+  background: rgba(7, 7, 13, 0.72);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.cardOverlayButton svg, .cardOverlayFab-primary svg { fill: currentColor; }
+.cardOverlayFab-primary {
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+}
+.cardOverlayFab-primary svg { width: 26px; height: 26px; }
+.cardOverlayButton { bottom: 8px; width: 30px; height: 30px; }
+.cardOverlayButton svg { width: 17px; height: 17px; }
+.cardOverlayButton.btn-menu { right: 8px; }
+.cardOverlayButton.btn-fav { right: 44px; }
+.cardOverlayButton.btn-played { right: 80px; }
+.cardOverlayButton:hover, .cardOverlayFab-primary:hover {
+  color: #07070d;
+  background: var(--neon-accent);
+}
+
+/* ---------- Fade variants (the tint that stays while hovering) ---------- */
+/* 1. Accent wash: colour rises from the bottom edge, top half untouched */
+.fade-1 .cardOverlayContainer {
+  background: linear-gradient(to top, rgba(var(--neon-accent-rgb), 0.34), rgba(var(--neon-accent-rgb), 0) 55%);
+}
+/* 2. Edge halo: inner glow along the frame, centre untouched */
+.fade-2 .cardOverlayContainer {
+  box-shadow: inset 0 0 30px rgba(var(--neon-accent-rgb), 0.5), inset 0 0 4px rgba(var(--neon-accent-rgb), 0.6);
+}
+/* 3. Screen tone: very light full tint with fine scanlines */
+.fade-3 .cardOverlayContainer {
+  background:
+    repeating-linear-gradient(0deg, rgba(7, 7, 13, 0.2) 0, rgba(7, 7, 13, 0.2) 1px, transparent 1px, transparent 3px),
+    rgba(var(--neon-accent-rgb), 0.09);
+}
+
+/* ---------- Glitch variants (play once when the pointer enters) ---------- */
+.cardImageContainer::before, .cardImageContainer::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* A. RGB split: red and cyan channel copies, sliced and offset sideways */
+  .glitch-a .cardImageContainer::before, .glitch-a .cardImageContainer::after {
+    background-image: inherit;
+    background-size: inherit;
+    background-position: inherit;
+    background-repeat: inherit;
+    background-blend-mode: multiply;
+    mix-blend-mode: screen;
+  }
+  .glitch-a .cardImageContainer::before { background-color: #ff0040; }
+  .glitch-a .cardImageContainer::after { background-color: #00e5ff; }
+  .glitch-a .card:hover .cardImageContainer { animation: neon-jitter var(--neon-glitch-time) steps(1, end) 1; }
+  .glitch-a .card:hover .cardImageContainer::before { animation: neon-split-1 var(--neon-glitch-time) steps(1, end) 1; }
+  .glitch-a .card:hover .cardImageContainer::after { animation: neon-split-2 var(--neon-glitch-time) steps(1, end) 1; }
+
+  /* B. Slice shift: strips of the cover itself slide sideways, no colour change */
+  .glitch-b .cardImageContainer::before, .glitch-b .cardImageContainer::after {
+    background-image: inherit;
+    background-size: inherit;
+    background-position: inherit;
+    background-repeat: inherit;
+  }
+  .glitch-b .card:hover .cardImageContainer::before { animation: neon-slice-1 var(--neon-glitch-time) steps(1, end) 1; }
+  .glitch-b .card:hover .cardImageContainer::after { animation: neon-slice-2 var(--neon-glitch-time) steps(1, end) 1; }
+
+  /* C. Scan sweep: one bright line runs down the cover, with a short flicker */
+  .glitch-c .cardImageContainer::before {
+    bottom: auto;
+    height: 22%;
+    background: linear-gradient(to bottom,
+      rgba(var(--neon-accent-rgb), 0),
+      rgba(var(--neon-accent-rgb), 0.4) 48%,
+      rgba(255, 255, 255, 0.65) 50%,
+      rgba(var(--neon-accent-rgb), 0.4) 52%,
+      rgba(var(--neon-accent-rgb), 0));
+  }
+  .glitch-c .card:hover .cardImageContainer { animation: neon-flicker var(--neon-glitch-time) steps(1, end) 1; }
+  .glitch-c .card:hover .cardImageContainer::before { animation: neon-sweep var(--neon-glitch-time) linear 1; }
+}
+
+@keyframes neon-jitter {
+  0%   { transform: translate(1px, 0); }
+  20%  { transform: translate(-1px, 0); }
+  40%  { transform: translate(1px, 0); }
+  60%  { transform: none; }
+  100% { transform: none; }
+}
+@keyframes neon-split-1 {
+  0%   { opacity: 0.85; transform: translate(-5px, 0); clip-path: inset(8% 0 74% 0); }
+  20%  { opacity: 0.85; transform: translate(4px, 0);  clip-path: inset(46% 0 40% 0); }
+  40%  { opacity: 0.85; transform: translate(-4px, 0); clip-path: inset(70% 0 14% 0); }
+  60%  { opacity: 0.85; transform: translate(5px, 0);  clip-path: inset(24% 0 62% 0); }
+  80%  { opacity: 0.5;  transform: translate(-2px, 0); clip-path: inset(0 0 0 0); }
+  100% { opacity: 0;    transform: none;               clip-path: inset(0 0 0 0); }
+}
+@keyframes neon-split-2 {
+  0%   { opacity: 0.85; transform: translate(5px, 0);  clip-path: inset(62% 0 22% 0); }
+  20%  { opacity: 0.85; transform: translate(-4px, 0); clip-path: inset(14% 0 70% 0); }
+  40%  { opacity: 0.85; transform: translate(4px, 0);  clip-path: inset(36% 0 50% 0); }
+  60%  { opacity: 0.85; transform: translate(-5px, 0); clip-path: inset(80% 0 6% 0); }
+  80%  { opacity: 0.5;  transform: translate(2px, 0);  clip-path: inset(0 0 0 0); }
+  100% { opacity: 0;    transform: none;               clip-path: inset(0 0 0 0); }
+}
+@keyframes neon-slice-1 {
+  0%   { opacity: 1; transform: translate(-12px, 0); clip-path: inset(10% 0 80% 0); }
+  20%  { opacity: 1; transform: translate(9px, 0);   clip-path: inset(52% 0 40% 0); }
+  40%  { opacity: 1; transform: translate(-7px, 0);  clip-path: inset(76% 0 16% 0); }
+  60%  { opacity: 1; transform: translate(10px, 0);  clip-path: inset(30% 0 64% 0); }
+  80%  { opacity: 1; transform: translate(-4px, 0);  clip-path: inset(88% 0 6% 0); }
+  100% { opacity: 0; transform: none;                clip-path: inset(0 0 0 0); }
+}
+@keyframes neon-slice-2 {
+  0%   { opacity: 1; transform: translate(10px, 0);  clip-path: inset(64% 0 26% 0); }
+  20%  { opacity: 1; transform: translate(-8px, 0);  clip-path: inset(18% 0 74% 0); }
+  40%  { opacity: 1; transform: translate(12px, 0);  clip-path: inset(40% 0 52% 0); }
+  60%  { opacity: 1; transform: translate(-9px, 0);  clip-path: inset(4% 0 88% 0); }
+  80%  { opacity: 1; transform: translate(5px, 0);   clip-path: inset(58% 0 36% 0); }
+  100% { opacity: 0; transform: none;                clip-path: inset(0 0 0 0); }
+}
+@keyframes neon-flicker {
+  0%   { filter: brightness(1.3); }
+  12%  { filter: brightness(0.88); }
+  24%  { filter: brightness(1.18); }
+  36%  { filter: none; }
+  100% { filter: none; }
+}
+@keyframes neon-sweep {
+  0%   { opacity: 1; transform: translateY(-100%); }
+  100% { opacity: 1; transform: translateY(460%); }
+}
+
+/* Reduced motion: the glitch is dropped, border and fade remain.
+   .sim-reduced lets the mockup simulate the OS setting. */
+@media (prefers-reduced-motion: reduce) {
+  .card .cardImageContainer,
+  .card .cardImageContainer::before,
+  .card .cardImageContainer::after { animation: none !important; }
+  .cardScalable, .cardOverlayContainer { transition: none; }
+}
+.sim-reduced .card .cardImageContainer,
+.sim-reduced .card .cardImageContainer::before,
+.sim-reduced .card .cardImageContainer::after { animation: none !important; }
+.sim-reduced .cardScalable, .sim-reduced .cardOverlayContainer { transition: none; }
+</style>
+</head>
+<body class="glitch-a fade-1 rest-border">
+
+<div class="controls">
+  <h1>Neon Grid <small>/ mockup 01 / cards and hover</small></h1>
+  <div class="group">
+    <span class="group-label">Glitch</span>
+    <div class="seg" data-prefix="glitch-">
+      <button type="button" data-value="a">A RGB split</button>
+      <button type="button" data-value="b">B Slice shift</button>
+      <button type="button" data-value="c">C Scan sweep</button>
+      <button type="button" data-value="none">Off</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Fade</span>
+    <div class="seg" data-prefix="fade-">
+      <button type="button" data-value="1">1 Accent wash</button>
+      <button type="button" data-value="2">2 Edge halo</button>
+      <button type="button" data-value="3">3 Screen tone</button>
+      <button type="button" data-value="none">Off</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Resting border</span>
+    <div class="seg" data-prefix="rest-">
+      <button type="button" data-value="border">Thin line</button>
+      <button type="button" data-value="none">Bare cover</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Glitch speed</span>
+    <div class="seg" data-var="--neon-glitch-time">
+      <button type="button" data-value="0.25s">Fast</button>
+      <button type="button" data-value="0.4s">Normal</button>
+      <button type="button" data-value="0.7s">Slow</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Accent (recolour test)</span>
+    <div class="seg" data-var="--neon-accent-rgb">
+      <button type="button" data-value="61, 155, 255">Blue</button>
+      <button type="button" data-value="255, 59, 92">Red</button>
+      <button type="button" data-value="255, 178, 36">Amber</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Reduced motion</span>
+    <div class="seg" data-prefix="sim-">
+      <button type="button" data-value="none">Off</button>
+      <button type="button" data-value="reduced">Simulate</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <p class="hint">
+    <strong>How to test:</strong> move the pointer onto a card. The glitch plays once on entry, then only the fade and the
+    thin border remain. Press <strong>Tab</strong> to see keyboard and TV focus: border only, no glitch. Light covers
+    (the last movies in the row) are there to check that the cover stays readable.
+  </p>
+
+  <h2 class="sectionTitle">My Media</h2>
+  <div class="itemsContainer backdrop" id="libraries"></div>
+
+  <h2 class="sectionTitle">Movies</h2>
+  <div class="itemsContainer portrait" id="movies"></div>
+
+  <h2 class="sectionTitle">Shows</h2>
+  <div class="itemsContainer portrait" id="shows"></div>
+
+  <h2 class="sectionTitle">Collections</h2>
+  <div class="itemsContainer portrait" id="collections"></div>
+
+  <h2 class="sectionTitle">Continue Watching</h2>
+  <div class="itemsContainer backdrop" id="episodes"></div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var ICONS = {
+    play: 'M8 5v14l11-7z',
+    check: 'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
+    heart: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+    more: 'M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z'
+  };
+
+  function icon(name) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[name] + '"/></svg>';
+  }
+
+  function escapeXml(text) {
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* Placeholder artwork: generated SVG covers with shapes, fine detail and a
+     title, so that readability under each hover variant can be judged. */
+  function artwork(item, width, height) {
+    var ink = item.light ? '#16161c' : '#ffffff';
+    var shapes = '';
+    var cx = width / 2;
+    switch (item.style) {
+      case 0:
+        shapes = '<circle cx="' + cx + '" cy="' + height * 0.36 + '" r="' + width * 0.26 + '" fill="' + item.c3 + '"/>' +
+          '<rect x="0" y="' + height * 0.56 + '" width="' + width + '" height="3" fill="' + ink + '" opacity=".7"/>' +
+          '<rect x="0" y="' + height * 0.6 + '" width="' + width + '" height="2" fill="' + ink + '" opacity=".4"/>';
+        break;
+      case 1:
+        for (var i = -4; i < 10; i++) {
+          shapes += '<rect x="' + i * 70 + '" y="-80" width="26" height="' + height * 1.6 + '" fill="' + item.c3 +
+            '" opacity=".55" transform="rotate(24 ' + cx + ' ' + height / 2 + ')"/>';
+        }
+        break;
+      case 2:
+        shapes = '<polygon points="0,' + height * 0.66 + ' ' + width * 0.3 + ',' + height * 0.3 + ' ' + width * 0.55 + ',' + height * 0.66 + '" fill="' + item.c3 + '"/>' +
+          '<polygon points="' + width * 0.3 + ',' + height * 0.66 + ' ' + width * 0.7 + ',' + height * 0.2 + ' ' + width + ',' + height * 0.66 + '" fill="' + item.c3 + '" opacity=".7"/>' +
+          '<circle cx="' + width * 0.2 + '" cy="' + height * 0.16 + '" r="' + width * 0.07 + '" fill="' + ink + '" opacity=".85"/>';
+        break;
+      case 3:
+        for (var r = 1; r <= 6; r++) {
+          shapes += '<circle cx="' + cx + '" cy="' + height * 0.4 + '" r="' + r * width * 0.07 + '" fill="none" stroke="' + item.c3 + '" stroke-width="5"/>';
+        }
+        break;
+      default:
+        var heights = [0.3, 0.46, 0.24, 0.52, 0.36, 0.44, 0.28, 0.5];
+        for (var b = 0; b < heights.length; b++) {
+          shapes += '<rect x="' + b * (width / 8) + '" y="' + height * (0.7 - heights[b]) + '" width="' + (width / 8 - 6) +
+            '" height="' + height * heights[b] + '" fill="' + item.c3 + '" opacity="' + (0.55 + (b % 3) * 0.2) + '"/>';
+        }
+    }
+    var words = item.title.toUpperCase().split(' ');
+    var lines = [''];
+    words.forEach(function (word) {
+      var last = lines.length - 1;
+      if ((lines[last] + ' ' + word).trim().length > 13 && lines[last]) { lines.push(word); } else { lines[last] = (lines[last] + ' ' + word).trim(); }
+    });
+    var size = width * 0.105;
+    var startY = height * 0.8 - (lines.length - 1) * size * 0.55;
+    var text = lines.map(function (line, index) {
+      return '<text x="' + cx + '" y="' + (startY + index * size * 1.08) + '" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="' + size +
+        '" letter-spacing="2" fill="' + ink + '">' + escapeXml(line) + '</text>';
+    }).join('');
+    var credits = '';
+    for (var c = 0; c < 3; c++) {
+      credits += '<rect x="' + width * (0.2 + c * 0.03) + '" y="' + (height * 0.93 + c * 7) + '" width="' + width * (0.6 - c * 0.06) + '" height="2.5" fill="' + ink + '" opacity=".6"/>';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="' + item.c1 + '"/><stop offset="1" stop-color="' + item.c2 + '"/></linearGradient></defs>' +
+      '<rect width="' + width + '" height="' + height + '" fill="url(#g)"/>' + shapes + text + credits + '</svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+
+  function buildCard(item, shape) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.tabIndex = 0;
+    var image = item.image
+      ? 'url("' + item.image + '")'
+      : (shape === 'portrait' ? artwork(item, 400, 600) : artwork(item, 640, 360));
+    var indicator = '';
+    if (item.played) { indicator = '<div class="playedIndicator">' + icon('check') + '</div>'; }
+    if (item.count) { indicator = '<div class="countIndicator">' + item.count + '</div>'; }
+    var progress = item.progress
+      ? '<div class="itemProgressBar"><div class="itemProgressBarForeground" style="width:' + item.progress + '%"></div></div>'
+      : '';
+    var buttons = item.image ? '' :
+      '<button type="button" class="cardOverlayFab-primary" tabindex="-1" aria-label="Play">' + icon('play') + '</button>' +
+      '<button type="button" class="cardOverlayButton btn-played" tabindex="-1" aria-label="Mark played">' + icon('check') + '</button>' +
+      '<button type="button" class="cardOverlayButton btn-fav" tabindex="-1" aria-label="Favourite">' + icon('heart') + '</button>' +
+      '<button type="button" class="cardOverlayButton btn-menu" tabindex="-1" aria-label="More">' + icon('more') + '</button>';
+    card.innerHTML =
+      '<div class="cardBox">' +
+        '<div class="cardScalable">' +
+          '<div class="cardPadder"></div>' +
+          '<div class="cardImageContainer">' + indicator + progress + '</div>' +
+          '<div class="cardOverlayContainer">' + buttons + '</div>' +
+        '</div>' +
+        '<div class="cardText">' + escapeXml(item.title) + '</div>' +
+        (item.sub ? '<div class="cardText cardText-secondary">' + escapeXml(item.sub) + '</div>' : '') +
+      '</div>';
+    card.querySelector('.cardImageContainer').style.backgroundImage = image;
+    return card;
+  }
+
+  function fill(id, shape, items) {
+    var container = document.getElementById(id);
+    items.forEach(function (item) { container.appendChild(buildCard(item, shape)); });
+  }
+
+  var LIB = '../assets/library/';
+  fill('libraries', 'backdrop', [
+    { title: 'Film', image: LIB + 'film.png' },
+    { title: 'Serie TV', image: LIB + 'serie-tv.png' },
+    { title: 'Collezioni', image: LIB + 'collezioni.png' }
+  ]);
+
+  fill('movies', 'portrait', [
+    { title: 'Blade Runner 2049', sub: '2017', c1: '#f08a24', c2: '#3a1466', c3: '#ffd166', style: 0, played: true },
+    { title: 'Mad Max: Fury Road', sub: '2015', c1: '#d9480f', c2: '#3b1b0a', c3: '#ffb703', style: 2, progress: 42 },
+    { title: 'Alien', sub: '1979', c1: '#0b1f17', c2: '#020705', c3: '#39d98a', style: 3 },
+    { title: 'Aliens', sub: '1986', c1: '#0a1a2f', c2: '#01060d', c3: '#4cc9f0', style: 3, played: true },
+    { title: 'The Matrix', sub: '1999', c1: '#062b12', c2: '#010a04', c3: '#2dd36f', style: 1 },
+    { title: 'The Matrix Reloaded', sub: '2003', c1: '#0c3320', c2: '#020a06', c3: '#7ae582', style: 1 },
+    { title: 'Dune', sub: '2021', c1: '#c98b4a', c2: '#4a2c17', c3: '#f2d0a4', style: 2 },
+    { title: 'Arrival', sub: '2016', c1: '#5c677d', c2: '#1b1f2a', c3: '#c0c7d6', style: 3, progress: 78 },
+    { title: 'Interstellar', sub: '2014', c1: '#10243f', c2: '#02040a', c3: '#e0e6f2', style: 0 },
+    { title: 'Drive', sub: '2011', c1: '#ff4fa3', c2: '#231040', c3: '#4de3ff', style: 4 },
+    { title: 'The Grand Budapest Hotel', sub: '2014', c1: '#ffd6e0', c2: '#f4a9c0', c3: '#c8553d', style: 4, light: true },
+    { title: 'Paddington', sub: '2014', c1: '#fdf6e3', c2: '#f3e3b3', c3: '#2a6fdb', style: 0, light: true, played: true }
+  ]);
+
+  fill('shows', 'portrait', [
+    { title: 'Severance', sub: '2022 - Present', c1: '#dfeaf2', c2: '#9fb8cc', c3: '#1d4e89', style: 4, light: true, count: 9 },
+    { title: 'Dark', sub: '2017 - 2020', c1: '#1c1f26', c2: '#050608', c3: '#e9c46a', style: 3, count: 26 },
+    { title: 'The Expanse', sub: '2015 - 2022', c1: '#14213d', c2: '#03060f', c3: '#fca311', style: 0, played: true },
+    { title: 'Chernobyl', sub: '2019', c1: '#3a4a3f', c2: '#0c120e', c3: '#d4e09b', style: 2, count: 5 },
+    { title: 'Fargo', sub: '2014 - 2024', c1: '#f4f4f6', c2: '#cfd4de', c3: '#b3001b', style: 2, light: true, count: 12 },
+    { title: 'Arcane', sub: '2021 - 2024', c1: '#5a189a', c2: '#10002b', c3: '#ff6d00', style: 1, played: true }
+  ]);
+
+  fill('collections', 'portrait', [
+    { title: 'Alien Collection', c1: '#0b1f17', c2: '#020705', c3: '#39d98a', style: 3 },
+    { title: 'The Matrix Collection', c1: '#062b12', c2: '#010a04', c3: '#2dd36f', style: 1 },
+    { title: 'Mad Max Collection', c1: '#d9480f', c2: '#3b1b0a', c3: '#ffb703', style: 2 },
+    { title: 'Dune Collection', c1: '#c98b4a', c2: '#4a2c17', c3: '#f2d0a4', style: 2 }
+  ]);
+
+  fill('episodes', 'backdrop', [
+    { title: 'Dark', sub: 'S1:E4 - Double Lives', c1: '#1c1f26', c2: '#050608', c3: '#e9c46a', style: 3, progress: 35 },
+    { title: 'Severance', sub: 'S1:E2 - Half Loop', c1: '#dfeaf2', c2: '#9fb8cc', c3: '#1d4e89', style: 4, light: true, progress: 60 },
+    { title: 'Chernobyl', sub: 'S1:E1 - 1:23:45', c1: '#3a4a3f', c2: '#0c120e', c3: '#d4e09b', style: 2, progress: 12 },
+    { title: 'Arcane', sub: 'S2:E3 - Finally Got the Name Right', c1: '#5a189a', c2: '#10002b', c3: '#ff6d00', style: 1, progress: 88 }
+  ]);
+
+  /* Controls: each segmented group sets either a body class or a root variable */
+  Array.prototype.forEach.call(document.querySelectorAll('.seg'), function (group) {
+    var prefix = group.getAttribute('data-prefix');
+    var variable = group.getAttribute('data-var');
+    var buttons = Array.prototype.slice.call(group.querySelectorAll('button'));
+
+    function current() {
+      if (variable) { return getComputedStyle(document.documentElement).getPropertyValue(variable).trim(); }
+      var match = buttons.filter(function (button) {
+        return document.body.classList.contains(prefix + button.getAttribute('data-value'));
+      })[0];
+      return match ? match.getAttribute('data-value') : 'none';
+    }
+
+    function render() {
+      var value = current();
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-value') === value));
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-value');
+        if (variable) {
+          document.documentElement.style.setProperty(variable, value);
+        } else {
+          buttons.forEach(function (other) { document.body.classList.remove(prefix + other.getAttribute('data-value')); });
+          document.body.classList.add(prefix + value);
+        }
+        render();
+      });
+    });
+    render();
+  });
+}());
+</script>
+</body>
+</html>

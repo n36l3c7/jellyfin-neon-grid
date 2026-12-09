@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid mockup 08: search</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+.searchFields { max-width: 720px; margin: 10px auto 26px; }
+.searchInputWrap { position: relative; }
+.searchInputWrap .icon { position: absolute; top: 13px; left: 14px; color: var(--neon-muted); }
+.searchInputWrap:focus-within .icon { color: var(--neon-accent); }
+.searchInputWrap .emby-input { padding: 13px 14px 13px 50px; font-size: 1.15rem; }
+
+.view-empty .searchResults, .view-results .searchSuggestions { display: none; }
+
+.searchSuggestions { text-align: center; }
+.searchSuggestions h2 {
+  margin: 0 0 12px;
+  color: var(--neon-amber);
+  font: 700 0.85rem/1.4 var(--neon-font-display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.searchSuggestions a {
+  display: block;
+  padding: 7px 0;
+  color: var(--neon-muted);
+  font: 600 1.15rem/1.3 var(--neon-font-display);
+  letter-spacing: 0.08em;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+.searchSuggestions a:hover, .searchSuggestions a:focus-visible {
+  outline: none;
+  color: var(--neon-text);
+  text-shadow: 0 0 8px var(--neon-accent), 0 0 22px rgba(var(--neon-accent-rgb), 0.5);
+}
+</style>
+</head>
+<body class="view-results">
+
+<div class="backgroundContainer plain"></div>
+
+<main class="page-std">
+  <div class="searchFields">
+    <div class="searchInputWrap">
+      <span data-icon="search"></span>
+      <input class="emby-input" id="searchInput" type="text" value="alien" aria-label="Search">
+    </div>
+  </div>
+
+  <div class="searchSuggestions">
+    <h2>Suggestions</h2>
+    <a href="#">Blade Runner 2049</a>
+    <a href="#">Severance</a>
+    <a href="#">The Matrix Reloaded</a>
+    <a href="#">Chernobyl</a>
+    <a href="#">Mad Max: Fury Road</a>
+    <a href="#">Arcane</a>
+    <a href="#">Interstellar</a>
+  </div>
+
+  <div class="searchResults">
+    <h2 class="sectionTitle">Movies</h2>
+    <div class="itemsContainer scrollSlider portrait" id="movies"></div>
+    <h2 class="sectionTitle">Collections</h2>
+    <div class="itemsContainer scrollSlider portrait" id="collections"></div>
+    <h2 class="sectionTitle">Episodes</h2>
+    <div class="itemsContainer scrollSlider backdrop" id="episodes"></div>
+    <h2 class="sectionTitle">People</h2>
+    <div class="itemsContainer scrollSlider portrait" id="people"></div>
+  </div>
+</main>
+
+<details class="mock-panel" open>
+  <summary>Mockup options</summary>
+  <div class="group">
+    <span class="group-label">State</span>
+    <div class="seg" data-prefix="view-">
+      <button type="button" data-value="results">Results</button>
+      <button type="button" data-value="empty">Empty (suggestions)</button>
+    </div>
+  </div>
+</details>
+
+<script src="shared/mock.js"></script>
+<script>
+(function () {
+  'use strict';
+  var mock = window.NeonMock;
+  mock.renderHeader([], -1, { back: true });
+  mock.fill('movies', 'portrait', [
+    { title: 'Alien', sub: '1979', c1: '#0b1f17', c2: '#020705', c3: '#39d98a', style: 3, played: true },
+    { title: 'Aliens', sub: '1986', c1: '#0a1a2f', c2: '#01060d', c3: '#4cc9f0', style: 3, played: true },
+    { title: 'Alien 3', sub: '1992', c1: '#2b1a10', c2: '#0a0503', c3: '#e09f3e', style: 0, progress: 55 },
+    { title: 'Alien: Covenant', sub: '2017', c1: '#22252b', c2: '#060709', c3: '#d9d9d9', style: 1 },
+    { title: 'Alien: Romulus', sub: '2024', c1: '#3a0f12', c2: '#0c0304', c3: '#ff595e', style: 3 }
+  ]);
+  mock.fill('collections', 'portrait', [mock.DATA.collections[0]]);
+  mock.fill('episodes', 'backdrop', [
+    { title: 'The Expanse', sub: 'S2:E9 - The Weeping Somnambulist', c1: '#14213d', c2: '#03060f', c3: '#fca311', style: 0 },
+    { title: 'Fargo', sub: 'S2:E8 - Loplop', c1: '#f4f4f6', c2: '#cfd4de', c3: '#b3001b', style: 2, light: true, played: true }
+  ]);
+  mock.fill('people', 'portrait', mock.people([['Sigourney Weaver', ''], ['Ridley Scott', ''], ['Ian Holm', '']]));
+  mock.hydrateIcons();
+  mock.initControls();
+  Array.prototype.forEach.call(document.querySelectorAll('.seg[data-prefix="view-"] button'), function (button) {
+    button.addEventListener('click', function () {
+      document.getElementById('searchInput').value = button.getAttribute('data-value') === 'empty' ? '' : 'alien';
+    });
+  });
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid mockup 11: dialogs and menus</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* Page behind the dialogs, dimmed the way Jellyfin's dialog backdrop does it */
+.dimmed { filter: brightness(0.45); pointer-events: none; }
+
+.gallery {
+  position: relative;
+  z-index: 70;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 84px 20px 120px;
+}
+.sample { margin: 0 14px 34px; }
+.sample-label {
+  margin-bottom: 8px;
+  color: var(--neon-amber);
+  font: 700 0.75rem/1.4 var(--neon-font-display);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---------- Surfaces shared by every dialog, sheet and popover ---------- */
+.dialog {
+  overflow: hidden;
+  background: var(--neon-surface);
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  border-radius: var(--neon-radius);
+  box-shadow: 0 0 28px rgba(var(--neon-accent-rgb), 0.2), 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Action sheet / context menu ---------- */
+.actionSheet { width: 280px; padding: 6px 0; }
+.actionSheetTitle {
+  margin: 0;
+  padding: 10px 18px 8px;
+  font: 700 1.05rem/1.3 var(--neon-font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.actionSheetMenuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 9px 18px;
+  border: 0;
+  color: var(--neon-text);
+  background: transparent;
+  font: 400 0.98rem/1.4 var(--neon-font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.actionSheetMenuItem .icon { margin-right: 16px; color: var(--neon-muted); }
+.actionSheetMenuItem .icon svg { width: 22px; height: 22px; }
+.actionSheetMenuItem:hover, .actionSheetMenuItem.is-hover {
+  background: rgba(var(--neon-accent-rgb), 0.12);
+  box-shadow: inset 3px 0 0 var(--neon-accent);
+}
+.actionSheetMenuItem:hover .icon, .actionSheetMenuItem.is-hover .icon { color: var(--neon-accent); }
+.actionSheetMenuItem.is-selected { color: var(--neon-accent); }
+.actionSheetMenuItem.is-selected .icon { color: var(--neon-accent); }
+.actionSheetMenuItem.is-danger, .actionSheetMenuItem.is-danger .icon { color: var(--neon-red); }
+.actionsheetDivider { height: 1px; margin: 6px 0; background: rgba(var(--neon-accent-rgb), 0.18); }
+.actionSheetMenuItem .trailing { margin-left: auto; color: var(--neon-muted); font-size: 0.85rem; }
+
+/* ---------- Confirm ---------- */
+.confirmDialog { width: 380px; padding: 20px 22px 16px; }
+.dialog h2 {
+  margin: 0 0 10px;
+  font: 700 1.25rem/1.3 var(--neon-font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.confirmDialog p { margin: 0 0 18px; color: var(--neon-muted); }
+.dialogButtons { display: flex; justify-content: flex-end; }
+.dialogButtons .raised { margin-left: 10px; }
+.raised.button-delete { color: #07070d; background: var(--neon-red); }
+.raised.button-delete:hover { background: #ff7088; }
+
+/* ---------- Form dialog ---------- */
+.formDialog { width: 440px; }
+.formDialogHeader {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(var(--neon-accent-rgb), 0.3);
+}
+.formDialogHeader h2 { margin: 0 0 0 8px; }
+.formDialogContent { padding: 18px 22px 4px; }
+.formDialogFooter { display: flex; padding: 12px 22px 18px; }
+.formDialogFooter .raised { flex: 1; }
+.checkboxContainer { display: flex; align-items: center; margin: 4px 0 14px; cursor: pointer; }
+.checkboxContainer input { width: 18px; height: 18px; margin: 0 10px 0 0; accent-color: var(--neon-accent); }
+.fieldDescription { margin: -8px 0 14px; color: var(--neon-muted); font-size: 0.85rem; }
+
+/* ---------- Toast ---------- */
+.toast {
+  padding: 11px 18px;
+  border: 1px solid var(--neon-accent);
+  border-radius: 4px;
+  background: var(--neon-surface-2);
+  box-shadow: 0 0 14px rgba(var(--neon-accent-rgb), 0.3);
+}
+
+/* ---------- User menu (Modern layout popover) ---------- */
+.userMenu { width: 260px; padding: 6px 0; }
+.userMenuHead { display: flex; align-items: center; padding: 10px 18px 12px; }
+.userMenuHead .headerUserButton { margin: 0 12px 0 0; cursor: default; }
+.userMenuHead .name { font: 700 1.05rem/1.2 var(--neon-font-display); letter-spacing: 0.06em; }
+.userMenuHead .role { color: var(--neon-muted); font-size: 0.8rem; }
+
+@media (max-width: 760px) {
+  .sample { margin-left: 0; margin-right: 0; width: 100%; }
+  .dialog { width: 100% !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="backgroundContainer plain"></div>
+<main class="page-std dimmed" aria-hidden="true" style="position:fixed; top:0; left:0; right:0">
+  <div class="itemsContainer portrait" id="movies"></div>
+</main>
+
+<div class="gallery">
+  <div class="sample">
+    <div class="sample-label">Context menu (card "more")</div>
+    <div class="dialog actionSheet">
+      <button type="button" class="actionSheetMenuItem"><span data-icon="play"></span>Play</button>
+      <button type="button" class="actionSheetMenuItem is-hover"><span data-icon="queue"></span>Add to Queue</button>
+      <button type="button" class="actionSheetMenuItem"><span data-icon="shuffle"></span>Shuffle</button>
+      <div class="actionsheetDivider"></div>
+      <button type="button" class="actionSheetMenuItem"><span data-icon="collections"></span>Add to Collection</button>
+      <button type="button" class="actionSheetMenuItem"><span data-icon="add"></span>Add to Playlist</button>
+      <button type="button" class="actionSheetMenuItem"><span data-icon="check"></span>Mark Played</button>
+      <div class="actionsheetDivider"></div>
+      <button type="button" class="actionSheetMenuItem"><span data-icon="edit"></span>Edit Metadata</button>
+      <button type="button" class="actionSheetMenuItem"><span data-icon="refresh"></span>Refresh Metadata</button>
+      <button type="button" class="actionSheetMenuItem is-danger"><span data-icon="trash"></span>Delete Media</button>
+    </div>
+  </div>
+
+  <div class="sample">
+    <div class="sample-label">Selection menu (sort)</div>
+    <div class="dialog actionSheet">
+      <h2 class="actionSheetTitle">Sort By</h2>
+      <button type="button" class="actionSheetMenuItem is-selected"><span data-icon="check"></span>Name</button>
+      <button type="button" class="actionSheetMenuItem"><span class="icon"><svg viewBox="0 0 24 24"></svg></span>Community Rating</button>
+      <button type="button" class="actionSheetMenuItem"><span class="icon"><svg viewBox="0 0 24 24"></svg></span>Date Added</button>
+      <button type="button" class="actionSheetMenuItem"><span class="icon"><svg viewBox="0 0 24 24"></svg></span>Release Date</button>
+      <button type="button" class="actionSheetMenuItem"><span class="icon"><svg viewBox="0 0 24 24"></svg></span>Runtime</button>
+      <div class="actionsheetDivider"></div>
+      <button type="button" class="actionSheetMenuItem is-selected"><span data-icon="check"></span>Ascending</button>
+      <button type="button" class="actionSheetMenuItem"><span class="icon"><svg viewBox="0 0 24 24"></svg></span>Descending</button>
+    </div>
+  </div>
+
+  <div class="sample">
+    <div class="sample-label">Form dialog</div>
+    <div class="dialog formDialog">
+      <div class="formDialogHeader">
+        <button type="button" class="paper-icon-button-light" aria-label="Back" data-icon="back"></button>
+        <h2>Add to Collection</h2>
+      </div>
+      <div class="formDialogContent">
+        <div class="selectContainer">
+          <label class="selectLabel" for="selCollection">Add to</label>
+          <select class="emby-select" id="selCollection"><option>New Collection</option><option>Alien Collection</option></select>
+        </div>
+        <div class="selectContainer">
+          <label class="inputLabel" for="txtName">Name</label>
+          <input class="emby-input" id="txtName" type="text" value="Villeneuve Collection">
+        </div>
+        <div class="fieldDescription">Example: Star Wars Collection</div>
+        <label class="checkboxContainer"><input type="checkbox" checked>Search the internet for artwork and metadata</label>
+      </div>
+      <div class="formDialogFooter">
+        <button type="button" class="raised button-submit">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sample">
+    <div class="sample-label">Confirmation</div>
+    <div class="dialog confirmDialog">
+      <h2>Delete Media</h2>
+      <p>Deleting this item will delete it from both the file system and your media library. Are you sure you wish to continue?</p>
+      <div class="dialogButtons">
+        <button type="button" class="raised">Cancel</button>
+        <button type="button" class="raised button-delete">Delete</button>
+      </div>
+    </div>
+
+    <div class="sample-label" style="margin-top:30px">User menu (Modern layout)</div>
+    <div class="dialog userMenu">
+      <div class="userMenuHead">
+        <span class="headerUserButton" style="display:inline-block; text-align:center">N</span>
+        <div><div class="name">n36l3c7</div><div class="role">Administrator</div></div>
+      </div>
+      <div class="actionsheetDivider"></div>
+      <button type="button" class="actionSheetMenuItem"><span data-icon="person"></span>Profile</button>
+      <button type="button" class="actionSheetMenuItem"><span data-icon="settings"></span>Settings</button>
+      <button type="button" class="actionSheetMenuItem"><span data-icon="dashboard"></span>Dashboard</button>
+      <div class="actionsheetDivider"></div>
+      <button type="button" class="actionSheetMenuItem"><span data-icon="logout"></span>Sign Out</button>
+    </div>
+
+    <div class="sample-label" style="margin-top:30px">Toast</div>
+    <div class="toast">Settings saved.</div>
+  </div>
+</div>
+
+<script src="shared/mock.js"></script>
+<script>
+(function () {
+  'use strict';
+  var mock = window.NeonMock;
+  mock.renderHeader(['Movies', 'Suggestions', 'Favorites', 'Collections', 'Genres'], 0);
+  document.querySelector('.hdr-shared').classList.add('dimmed');
+  mock.fill('movies', 'portrait', mock.DATA.movies.concat(mock.DATA.movies));
+  mock.hydrateIcons();
+}());
+</script>
+</body>
+</html>

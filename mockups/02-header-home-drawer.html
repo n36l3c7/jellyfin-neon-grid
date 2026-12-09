@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid mockup 02: header, tabs, home, drawer</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* ---------- Header (shared by all variants) ---------- */
+.skinHeader {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 18px;
+  border-bottom: 1px solid transparent;
+}
+.headerButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--neon-text);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.headerButton:hover, .headerButton:focus-visible {
+  outline: none;
+  color: var(--neon-accent);
+  background: rgba(var(--neon-accent-rgb), 0.14);
+}
+.pageTitleWithLogo {
+  flex: none;
+  width: 112px;
+  height: 32px;
+  margin: 0 22px 0 8px;
+  background: url("../assets/logo/Ankh.png") left center / contain no-repeat;
+}
+.headerTabs { display: flex; align-items: stretch; height: 100%; min-width: 0; }
+.emby-tab-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--neon-muted);
+  font: 600 0.98rem/1 var(--neon-font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.emby-tab-button:hover { color: var(--neon-text); }
+.emby-tab-button-active {
+  color: var(--neon-text);
+  text-shadow: 0 0 8px var(--neon-accent), 0 0 22px rgba(var(--neon-accent-rgb), 0.5);
+}
+.emby-tab-button-active::after {
+  content: "";
+  position: absolute;
+  left: 14px; right: 14px; bottom: 0;
+  height: 2px;
+  background: var(--neon-accent);
+  box-shadow: 0 0 8px var(--neon-accent), 0 0 18px rgba(var(--neon-accent-rgb), 0.6);
+}
+.headerTabs .sep { flex: none; width: 1px; margin: 22px 10px; background: rgba(var(--neon-accent-rgb), 0.35); }
+.headerRight { display: flex; align-items: center; margin-left: auto; }
+.headerUserButton {
+  width: 36px;
+  height: 36px;
+  margin-left: 8px;
+  border: 0;
+  color: #07070d;
+  background: var(--neon-accent);
+  font: 700 1rem/36px var(--neon-font-display);
+  cursor: pointer;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+/* Variant A: solid bar with a neon line */
+.hdr-a .skinHeader {
+  background: rgba(7, 7, 13, 0.92);
+  border-bottom-color: rgba(var(--neon-accent-rgb), 0.75);
+  box-shadow: 0 0 14px rgba(var(--neon-accent-rgb), 0.28);
+}
+
+/* Variant B: transparent at the top of the page, solid once scrolled, tabs centred.
+   The transition uses a scroll-driven animation; browsers without it (older
+   Chromium, Tizen TVs) get the solid bar all the time. */
+.hdr-b .skinHeader {
+  background-color: rgba(7, 7, 13, 0.92);
+  border-bottom-color: rgba(var(--neon-accent-rgb), 0.5);
+  box-shadow: 0 0 14px rgba(var(--neon-accent-rgb), 0.22);
+}
+@supports (animation-timeline: scroll()) {
+  .hdr-b .skinHeader {
+    animation: neon-header-solid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 140px;
+  }
+}
+@keyframes neon-header-solid {
+  from { background-color: rgba(7, 7, 13, 0); border-bottom-color: transparent; box-shadow: none; }
+  to   { background-color: rgba(7, 7, 13, 0.92); border-bottom-color: rgba(var(--neon-accent-rgb), 0.5); box-shadow: 0 0 14px rgba(var(--neon-accent-rgb), 0.22); }
+}
+.hdr-b .headerTabs { position: absolute; left: 50%; transform: translateX(-50%); }
+
+/* Variant C: floating pill detached from the edges */
+.hdr-c .skinHeader {
+  top: 10px;
+  left: 16px;
+  right: 16px;
+  height: 56px;
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.55);
+  border-radius: 28px;
+  background: rgba(14, 15, 26, 0.93);
+  box-shadow: 0 0 16px rgba(var(--neon-accent-rgb), 0.22);
+}
+.hdr-c .emby-tab-button-active::after { bottom: 8px; }
+
+/* Legacy layout: only the page tabs live in the header, libraries are in the drawer */
+.layout-legacy .nav-libraries { display: none; }
+.layout-legacy .headerTabs { position: absolute; left: 50%; transform: translateX(-50%); }
+
+/* ---------- Page ---------- */
+.page { position: relative; z-index: 1; max-width: 1700px; margin: 0 auto; padding: 78px 28px 110px; }
+.hdr-c .page { padding-top: 84px; }
+
+/* ---------- Drawer ---------- */
+.drawerScrim {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 110;
+  background: rgba(7, 7, 13, 0.62);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.mainDrawer {
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  z-index: 120;
+  width: 300px;
+  max-width: 86vw;
+  overflow-y: auto;
+  background: var(--neon-surface);
+  border-right: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  box-shadow: 0 0 24px rgba(var(--neon-accent-rgb), 0.18);
+  transform: translateX(-105%);
+  transition: transform 0.22s ease;
+}
+.drawer-open .mainDrawer { transform: none; }
+.drawer-open .drawerScrim { opacity: 1; pointer-events: auto; }
+.drawerLogo {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(var(--neon-accent-rgb), 0.22);
+}
+.drawerLogo img { height: 34px; }
+.sidebarHeader {
+  margin: 0;
+  padding: 20px 20px 6px;
+  color: var(--neon-amber);
+  font: 700 0.78rem/1.4 var(--neon-font-display);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.navMenuOption {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  color: var(--neon-muted);
+  font: 600 1.02rem/1.4 var(--neon-font-display);
+  letter-spacing: 0.06em;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.navMenuOption .icon { margin-right: 18px; }
+.navMenuOption:hover { color: var(--neon-text); background: var(--neon-surface-2); }
+.navMenuOption-selected {
+  color: var(--neon-accent);
+  background: rgba(var(--neon-accent-rgb), 0.1);
+  box-shadow: inset 3px 0 0 var(--neon-accent);
+}
+
+@media (max-width: 900px) {
+  .nav-libraries, .headerTabs .sep { display: none; }
+  .page { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 560px) {
+  .headerRight .optional { display: none; }
+  .headerTabs { position: static !important; transform: none !important; }
+  .pageTitleWithLogo { width: 84px; margin-right: 10px; }
+  .emby-tab-button { padding: 0 9px; font-size: 0.85rem; }
+}
+</style>
+</head>
+<body class="hdr-b layout-modern">
+
+<div class="backgroundContainer"></div>
+
+<header class="skinHeader">
+  <button type="button" class="headerButton" id="menuButton" aria-label="Menu" data-icon="menu"></button>
+  <a class="pageTitleWithLogo" href="#" aria-label="Ankh+"></a>
+  <nav class="headerTabs">
+    <a class="emby-tab-button emby-tab-button-active" href="#">Home</a>
+    <a class="emby-tab-button" href="#">Favorites</a>
+    <span class="sep nav-libraries"></span>
+    <a class="emby-tab-button nav-libraries" href="#">Film</a>
+    <a class="emby-tab-button nav-libraries" href="#">Serie TV</a>
+    <a class="emby-tab-button nav-libraries" href="#">Collezioni</a>
+  </nav>
+  <div class="headerRight">
+    <button type="button" class="headerButton optional" aria-label="SyncPlay" data-icon="group"></button>
+    <button type="button" class="headerButton optional" aria-label="Cast" data-icon="cast"></button>
+    <button type="button" class="headerButton" aria-label="Search" data-icon="search"></button>
+    <button type="button" class="headerUserButton" aria-label="User menu">N</button>
+  </div>
+</header>
+
+<div class="drawerScrim" id="drawerScrim"></div>
+<aside class="mainDrawer" aria-label="Main menu">
+  <div class="drawerLogo"><img src="../assets/logo/Ankh.png" alt="Ankh+"></div>
+  <a class="navMenuOption navMenuOption-selected" href="#"><span data-icon="home"></span>Home</a>
+  <a class="navMenuOption" href="#"><span data-icon="heart"></span>Favorites</a>
+  <h3 class="sidebarHeader">Media</h3>
+  <a class="navMenuOption" href="#"><span data-icon="movie"></span>Film</a>
+  <a class="navMenuOption" href="#"><span data-icon="tv"></span>Serie TV</a>
+  <a class="navMenuOption" href="#"><span data-icon="collections"></span>Collezioni</a>
+  <h3 class="sidebarHeader">Administration</h3>
+  <a class="navMenuOption" href="#"><span data-icon="dashboard"></span>Dashboard</a>
+  <h3 class="sidebarHeader">User</h3>
+  <a class="navMenuOption" href="#"><span data-icon="settings"></span>Settings</a>
+  <a class="navMenuOption" href="#"><span data-icon="logout"></span>Sign Out</a>
+</aside>
+
+<main class="page">
+  <h2 class="sectionTitle">My Media</h2>
+  <div class="itemsContainer scrollSlider backdrop" id="libraries"></div>
+
+  <h2 class="sectionTitle">Continue Watching</h2>
+  <div class="itemsContainer scrollSlider backdrop" id="episodes"></div>
+
+  <h2 class="sectionTitle">Latest in Film <span data-icon="chevron"></span></h2>
+  <div class="itemsContainer scrollSlider portrait" id="movies"></div>
+
+  <h2 class="sectionTitle">Latest in Serie TV <span data-icon="chevron"></span></h2>
+  <div class="itemsContainer scrollSlider portrait" id="shows"></div>
+
+  <h2 class="sectionTitle">Latest in Collezioni <span data-icon="chevron"></span></h2>
+  <div class="itemsContainer scrollSlider portrait" id="collections"></div>
+</main>
+
+<details class="mock-panel" open>
+  <summary>Mockup options</summary>
+  <div class="group">
+    <span class="group-label">Header</span>
+    <div class="seg" data-prefix="hdr-">
+      <button type="button" data-value="a">A Solid bar</button>
+      <button type="button" data-value="b">B Fade-in, centred</button>
+      <button type="button" data-value="c">C Floating pill</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Web layout</span>
+    <div class="seg" data-prefix="layout-">
+      <button type="button" data-value="modern">Modern</button>
+      <button type="button" data-value="legacy">Legacy</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Perspective floor</span>
+    <div class="seg" data-var="--neon-floor-opacity">
+      <button type="button" data-value="1">Full</button>
+      <button type="button" data-value="0.45">Subtle</button>
+      <button type="button" data-value="0">Off</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Drawer</span>
+    <div class="seg"><button type="button" id="drawerToggle" aria-pressed="false">Open / close</button></div>
+  </div>
+</details>
+
+<script src="shared/mock.js"></script>
+<script>
+(function () {
+  'use strict';
+  var mock = window.NeonMock;
+  mock.fill('libraries', 'backdrop', mock.DATA.libraries);
+  mock.fill('episodes', 'backdrop', mock.DATA.episodes);
+  mock.fill('movies', 'portrait', mock.DATA.movies);
+  mock.fill('shows', 'portrait', mock.DATA.shows);
+  mock.fill('collections', 'portrait', mock.DATA.collections);
+  mock.hydrateIcons();
+  mock.initControls();
+
+  function toggleDrawer() { document.body.classList.toggle('drawer-open'); }
+  document.getElementById('menuButton').addEventListener('click', toggleDrawer);
+  document.getElementById('drawerToggle').addEventListener('click', toggleDrawer);
+  document.getElementById('drawerScrim').addEventListener('click', toggleDrawer);
+}());
+</script>
+</body>
+</html>

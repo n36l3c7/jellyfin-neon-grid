@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid mockup 12: settings and admin dashboard</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+.view-settings .dashboardView, .view-dashboard .settingsView { display: none; }
+
+/* ---------- User settings: a plain readable form ---------- */
+.settingsView { position: relative; z-index: 1; max-width: 46em; margin: 0 auto; padding: 84px 20px 110px; }
+.settingsView h1 {
+  margin: 0 0 6px;
+  font: 700 1.9rem/1.2 var(--neon-font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.fieldDescription { margin: -8px 0 16px; color: var(--neon-muted); font-size: 0.85rem; }
+.checkboxContainer { display: flex; align-items: center; margin: 4px 0 6px; cursor: pointer; }
+.checkboxContainer input { width: 18px; height: 18px; margin: 0 10px 0 0; accent-color: var(--neon-accent); }
+.checkboxContainer + .fieldDescription { margin: 0 0 16px 28px; }
+.settingsView .raised { margin-top: 12px; }
+
+/* ---------- Admin dashboard: light touch, colours and type only ---------- */
+.dashboardView { position: relative; z-index: 1; }
+.dashboardDrawer {
+  position: fixed;
+  top: 64px; bottom: 0; left: 0;
+  width: 250px;
+  overflow-y: auto;
+  padding-bottom: 20px;
+  background: var(--neon-surface);
+  border-right: 1px solid rgba(var(--neon-accent-rgb), 0.35);
+}
+.sidebarHeader {
+  margin: 0;
+  padding: 18px 20px 6px;
+  color: var(--neon-amber);
+  font: 700 0.78rem/1.4 var(--neon-font-display);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.navMenuOption {
+  display: flex;
+  align-items: center;
+  padding: 9px 20px;
+  color: var(--neon-muted);
+  font: 600 1rem/1.4 var(--neon-font-display);
+  letter-spacing: 0.06em;
+}
+.navMenuOption .icon { margin-right: 16px; }
+.navMenuOption .icon svg { width: 22px; height: 22px; }
+.navMenuOption:hover { color: var(--neon-text); background: var(--neon-surface-2); }
+.navMenuOption-selected { color: var(--neon-accent); background: rgba(var(--neon-accent-rgb), 0.1); box-shadow: inset 3px 0 0 var(--neon-accent); }
+
+.dashboardContent { display: flex; flex-wrap: wrap; align-items: flex-start; margin-left: 250px; padding: 84px 14px 110px 26px; }
+.dashboardCard {
+  flex: 1 1 320px;
+  max-width: 520px;
+  margin: 0 12px 24px 0;
+  padding: 16px 18px;
+  background: var(--neon-surface);
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.22);
+  border-radius: var(--neon-radius);
+}
+.dashboardCard h3 {
+  margin: 0 0 12px;
+  font: 700 1.05rem/1.3 var(--neon-font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.infoRow { display: flex; padding: 3px 0; }
+.infoRow .label { width: 130px; color: var(--neon-muted); }
+.cardButtons { display: flex; flex-wrap: wrap; margin-top: 12px; }
+.cardButtons .raised { margin: 0 8px 8px 0; padding: 7px 16px; font-size: 0.85rem; }
+.raised.button-delete { color: #07070d; background: var(--neon-red); }
+
+.sessionCard { display: flex; padding: 10px; border-radius: 4px; background: var(--neon-surface-2); }
+.sessionThumb { flex: none; width: 120px; height: 68px; margin-right: 12px; border-radius: 4px; background-size: cover; background-position: center; }
+.sessionCard .name { font: 600 1rem/1.3 var(--neon-font-display); letter-spacing: 0.04em; }
+.sessionCard .secondary, .activityItem .secondary { color: var(--neon-muted); font-size: 0.82rem; }
+.sessionProgress { height: 4px; margin-top: 8px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); }
+.sessionProgress > div { width: 35%; height: 100%; border-radius: 2px; background: var(--neon-red); box-shadow: 0 0 6px rgba(var(--neon-red-rgb), 0.8); }
+
+.activityItem { display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(var(--neon-accent-rgb), 0.12); }
+.activityItem:last-child { border-bottom: 0; }
+.activityItem .icon { margin-right: 14px; color: var(--neon-accent); }
+.activityItem.is-warning .icon { color: var(--neon-amber); }
+
+.dataTable { width: 100%; border-collapse: collapse; }
+.dataTable th {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(var(--neon-accent-rgb), 0.35);
+  color: var(--neon-muted);
+  font: 600 0.78rem/1.4 var(--neon-font-display);
+  letter-spacing: 0.14em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.dataTable td { padding: 8px; border-bottom: 1px solid rgba(var(--neon-accent-rgb), 0.12); }
+.dataTable tr:hover td { background: rgba(var(--neon-accent-rgb), 0.07); }
+.chip {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.5);
+  border-radius: 3px;
+  font: 600 0.78rem/1.6 var(--neon-font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.chip.is-update { border-color: rgba(var(--neon-amber-rgb), 0.7); color: var(--neon-amber); }
+
+@media (max-width: 900px) {
+  .dashboardDrawer { display: none; }
+  .dashboardContent { margin-left: 0; padding-left: 14px; }
+}
+</style>
+</head>
+<body class="view-settings">
+
+<div class="backgroundContainer plain"></div>
+
+<main class="settingsView">
+  <h1>Display</h1>
+
+  <h2 class="sectionTitle">Localization</h2>
+  <div class="selectContainer">
+    <label class="selectLabel" for="selLanguage">Display language</label>
+    <select class="emby-select" id="selLanguage"><option>Italiano</option><option>English</option></select>
+  </div>
+  <div class="selectContainer">
+    <label class="selectLabel" for="selDate">Date time locale</label>
+    <select class="emby-select" id="selDate"><option>Auto</option></select>
+  </div>
+
+  <h2 class="sectionTitle">Display</h2>
+  <div class="selectContainer">
+    <label class="selectLabel" for="selLayout">Layout</label>
+    <select class="emby-select" id="selLayout"><option>Auto</option><option>Desktop</option><option>Mobile</option><option>TV</option></select>
+  </div>
+  <div class="fieldDescription">Select the layout style you want for the interface.</div>
+  <div class="selectContainer">
+    <label class="selectLabel" for="selTheme">Theme</label>
+    <select class="emby-select" id="selTheme"><option>Dark</option></select>
+  </div>
+  <label class="checkboxContainer"><input type="checkbox">Disable server-provided custom CSS</label>
+  <div class="fieldDescription">Turns off the theme supplied by the server on this device.</div>
+  <div class="selectContainer">
+    <label class="inputLabel" for="txtPageSize">Library page size</label>
+    <input class="emby-input" id="txtPageSize" type="number" value="100">
+  </div>
+  <div class="fieldDescription">Sets the number of items shown on a library page. Set to 0 to disable paging.</div>
+  <label class="checkboxContainer"><input type="checkbox" checked>Backdrops</label>
+  <div class="fieldDescription">Display backdrops in the background of some pages while browsing the library.</div>
+  <label class="checkboxContainer"><input type="checkbox" checked>Faster animations</label>
+
+  <button type="button" class="raised button-submit block">Save</button>
+</main>
+
+<div class="dashboardView">
+  <aside class="dashboardDrawer">
+    <a class="navMenuOption navMenuOption-selected" href="#"><span data-icon="dashboard"></span>Dashboard</a>
+    <h3 class="sidebarHeader">Server</h3>
+    <a class="navMenuOption" href="#"><span data-icon="settings"></span>General</a>
+    <a class="navMenuOption" href="#"><span data-icon="person"></span>Users</a>
+    <a class="navMenuOption" href="#"><span data-icon="folder"></span>Libraries</a>
+    <a class="navMenuOption" href="#"><span data-icon="play"></span>Playback</a>
+    <h3 class="sidebarHeader">Devices</h3>
+    <a class="navMenuOption" href="#"><span data-icon="devices"></span>Devices</a>
+    <a class="navMenuOption" href="#"><span data-icon="sort"></span>Activity</a>
+    <h3 class="sidebarHeader">Advanced</h3>
+    <a class="navMenuOption" href="#"><span data-icon="extension"></span>Plugins</a>
+    <a class="navMenuOption" href="#"><span data-icon="refresh"></span>Scheduled Tasks</a>
+  </aside>
+
+  <main class="dashboardContent">
+    <section class="dashboardCard">
+      <h3>Server</h3>
+      <div class="infoRow"><span class="label">Server name</span><span>jellyfin</span></div>
+      <div class="infoRow"><span class="label">Server version</span><span>12.4</span></div>
+      <div class="infoRow"><span class="label">Web version</span><span>12.4</span></div>
+      <div class="cardButtons">
+        <button type="button" class="raised">Scan All Libraries</button>
+        <button type="button" class="raised">Restart</button>
+        <button type="button" class="raised button-delete">Shutdown</button>
+      </div>
+    </section>
+
+    <section class="dashboardCard">
+      <h3>Active Devices</h3>
+      <div class="sessionCard">
+        <div class="sessionThumb" id="sessionThumb"></div>
+        <div style="flex:1; min-width:0">
+          <div class="name">Dark - S1:E4 - Double Lives</div>
+          <div class="secondary">n36l3c7 - Jellyfin Web - Direct playing</div>
+          <div class="sessionProgress"><div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboardCard">
+      <h3>Activity</h3>
+      <div class="activityItem"><span data-icon="play"></span><div><div>n36l3c7 is playing Double Lives</div><div class="secondary">2 minutes ago</div></div></div>
+      <div class="activityItem"><span data-icon="person"></span><div><div>n36l3c7 signed in from Jellyfin Web</div><div class="secondary">10 minutes ago</div></div></div>
+      <div class="activityItem is-warning"><span data-icon="refresh"></span><div><div>Scan Media Library failed</div><div class="secondary">Yesterday</div></div></div>
+    </section>
+
+    <section class="dashboardCard">
+      <h3>Plugins</h3>
+      <table class="dataTable">
+        <thead><tr><th>Name</th><th>Version</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>TMDb</td><td>12.4.0.0</td><td><span class="chip">Active</span></td></tr>
+          <tr><td>OMDb</td><td>12.4.0.0</td><td><span class="chip">Active</span></td></tr>
+          <tr><td>Open Subtitles</td><td>21.0.0.0</td><td><span class="chip is-update">Update</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<details class="mock-panel" open>
+  <summary>Mockup options</summary>
+  <div class="group">
+    <span class="group-label">Page</span>
+    <div class="seg" data-prefix="view-">
+      <button type="button" data-value="settings">User settings</button>
+      <button type="button" data-value="dashboard">Admin dashboard</button>
+    </div>
+  </div>
+</details>
+
+<script src="shared/mock.js"></script>
+<script>
+(function () {
+  'use strict';
+  var mock = window.NeonMock;
+  mock.renderHeader([], -1, { back: true });
+  document.getElementById('sessionThumb').style.backgroundImage =
+    mock.artwork({ title: '', untitled: true, c1: '#1c1f26', c2: '#050608', c3: '#e9c46a', style: 3 }, 640, 360);
+  mock.hydrateIcons();
+  mock.initControls();
+}());
+</script>
+</body>
+</html>

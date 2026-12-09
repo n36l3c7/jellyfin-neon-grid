@@ -1,0 +1,15 @@
+{
+  "name": "jellyfin-neon-grid",
+  "version": "0.1.0",
+  "description": "Cyberpunk neon CSS theme for the Jellyfin web client",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "lint": "stylelint \"*.css\" \"docs/**/*.css\" --allow-empty-input",
+    "test": "npm run lint"
+  },
+  "devDependencies": {
+    "stylelint": "^16.0.0",
+    "stylelint-config-standard": "^36.0.0"
+  }
+}

@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Local test environment: media, Jellyfin config and data, working screenshots
+.local/
+screenshots/
+test-results/
+playwright-report/
+
+# Logs
+*.log

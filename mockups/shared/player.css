@@ -1,0 +1,66 @@
+/* Sliders shared by the video OSD and the now playing bar.
+   Seek position uses the semantic "progress" colour, volume the accent. */
+:root { --neon-seek-rgb: var(--neon-red-rgb); }
+
+.sliderContainer { position: relative; height: 18px; cursor: pointer; }
+.sliderContainer .track {
+  position: absolute;
+  top: 7px; left: 0; right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.sliderContainer .buffer, .sliderContainer .lower {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  border-radius: 2px;
+}
+.sliderContainer .buffer { width: var(--buffer, 0%); background: rgba(255, 255, 255, 0.3); }
+.sliderContainer .lower {
+  width: var(--value);
+  background: rgb(var(--slider-rgb));
+  box-shadow: 0 0 8px rgba(var(--slider-rgb), 0.9);
+}
+.sliderContainer .thumb {
+  position: absolute;
+  top: 2px;
+  left: var(--value);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: rgb(var(--slider-rgb));
+  box-shadow: 0 0 8px rgb(var(--slider-rgb)), 0 0 18px rgba(var(--slider-rgb), 0.6);
+}
+.slider-seek { --slider-rgb: var(--neon-seek-rgb); }
+.slider-volume { --slider-rgb: var(--neon-accent-rgb); }
+
+.osdButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--neon-text);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.osdButton svg { width: 26px; height: 26px; fill: currentColor; }
+.osdButton:hover { color: var(--neon-accent); background: rgba(var(--neon-accent-rgb), 0.16); }
+.osdButton.primary {
+  width: 54px;
+  height: 54px;
+  margin: 0 6px;
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.8);
+  background: rgba(7, 7, 13, 0.55);
+  box-shadow: 0 0 12px rgba(var(--neon-accent-rgb), 0.35);
+}
+.osdButton.primary svg { width: 32px; height: 32px; }
+.osdButton.primary:hover { color: #07070d; background: var(--neon-accent); }
+.osdButton.is-on { color: var(--neon-accent); }
+.osdButton.is-favourite { color: var(--neon-amber); }
+.osdTime { color: var(--neon-text); font: 600 0.95rem/1 var(--neon-font-display); letter-spacing: 0.06em; }

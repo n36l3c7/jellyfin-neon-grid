@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid mockup 04: library grid</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+.page { position: relative; z-index: 1; max-width: 1700px; margin: 0 auto; padding: 78px 64px 90px 28px; }
+
+/* Toolbar: paging on the left, actions on the right */
+.libraryToolbar { display: flex; align-items: center; margin-bottom: 16px; }
+.paging { display: flex; align-items: center; color: var(--neon-muted); }
+.paging .count { margin-right: 10px; font: 600 0.95rem/1 var(--neon-font-display); letter-spacing: 0.1em; text-transform: uppercase; }
+.paging .count strong { color: var(--neon-text); font-weight: 700; }
+.libraryActions { display: flex; margin-left: auto; }
+.libraryActions .is-active { color: var(--neon-accent); background: rgba(var(--neon-accent-rgb), 0.14); }
+.paper-icon-button-light[disabled] { color: rgba(154, 163, 199, 0.35); pointer-events: none; }
+
+/* Alphabet picker pinned to the right edge */
+.alphaPicker {
+  position: fixed;
+  top: 76px;
+  right: 10px;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 34px;
+}
+.alphaPickerButton {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--neon-muted);
+  background: transparent;
+  font: 600 0.85rem/1 var(--neon-font-display);
+  cursor: pointer;
+}
+.alphaPickerButton:hover { color: var(--neon-text); background: rgba(var(--neon-accent-rgb), 0.14); }
+.alphaPickerButton-selected {
+  color: var(--neon-accent);
+  text-shadow: 0 0 8px var(--neon-accent);
+}
+
+@media (max-width: 760px) {
+  .page { padding-left: 14px; padding-right: 44px; }
+  .itemsContainer.portrait { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); grid-gap: 16px 10px; }
+  .alphaPicker { right: 4px; width: 30px; }
+}
+</style>
+</head>
+<body>
+
+<div class="backgroundContainer plain"></div>
+
+<main class="page">
+  <div class="libraryToolbar">
+    <div class="paging">
+      <span class="count"><strong>1-24</strong> of 124</span>
+      <button type="button" class="paper-icon-button-light" disabled aria-label="Previous page" data-icon="chevronLeft"></button>
+      <button type="button" class="paper-icon-button-light" aria-label="Next page" data-icon="chevron"></button>
+    </div>
+    <div class="libraryActions">
+      <button type="button" class="paper-icon-button-light" aria-label="Play all" data-icon="play"></button>
+      <button type="button" class="paper-icon-button-light" aria-label="Shuffle" data-icon="shuffle"></button>
+      <button type="button" class="paper-icon-button-light" aria-label="Sort" data-icon="sort"></button>
+      <button type="button" class="paper-icon-button-light is-active" aria-label="Filter (active)" data-icon="filter"></button>
+      <button type="button" class="paper-icon-button-light" aria-label="View" data-icon="view"></button>
+    </div>
+  </div>
+
+  <div class="itemsContainer portrait" id="movies"></div>
+</main>
+
+<div class="alphaPicker" id="alphaPicker" aria-label="Jump to letter"></div>
+
+<script src="shared/mock.js"></script>
+<script>
+(function () {
+  'use strict';
+  var mock = window.NeonMock;
+  mock.renderHeader(['Movies', 'Suggestions', 'Favorites', 'Collections', 'Genres'], 0);
+  mock.fill('movies', 'portrait', mock.DATA.movies.concat(mock.DATA.movies));
+  mock.hydrateIcons();
+
+  var picker = document.getElementById('alphaPicker');
+  '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function (letter) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'alphaPickerButton' + (letter === 'B' ? ' alphaPickerButton-selected' : '');
+    button.textContent = letter;
+    picker.appendChild(button);
+  });
+}());
+</script>
+</body>
+</html>

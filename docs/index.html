@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid: a cyberpunk neon theme for Jellyfin</title>
+<meta name="description" content="Neon Grid is a self-contained CSS theme for the Jellyfin web client.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <img src="assets/logo.png" alt="Ankh+">
+    <nav class="site-nav">
+      <a href="index.html" aria-current="page">Documentation</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/n36l3c7/jellyfin-neon-grid">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Neon Grid</h1>
+  <p>A cyberpunk neon CSS theme for the Jellyfin web client.</p>
+
+  <p class="note">
+    The project is under construction. Version 0.1.0 contains the repository scaffolding, the assets and the approved
+    design mockups. The theme stylesheet arrives in 0.3.0. Sections below describe what is planned and are completed
+    as each part ships.
+  </p>
+
+  <h2 id="overview">Overview</h2>
+  <p>
+    Neon Grid restyles the Jellyfin web interface with a dark base, a perspective grid with a glowing horizon line and
+    three accents: blue for interaction, red for progress and played state, amber for favourites and ratings. It is a
+    single self-contained stylesheet written for Jellyfin 12.4. It supports both web layouts, Modern and Legacy, on
+    desktop, mobile and TV browsers.
+  </p>
+  <p>
+    Cards react to the pointer with a short glitch and a light halo along the frame. Nothing lifts, zooms or darkens,
+    so the artwork stays readable. The glitch is skipped when the system asks for reduced motion.
+  </p>
+
+  <h2 id="installation">Installation</h2>
+  <p>Available from version 0.3.0. Two methods will be supported.</p>
+  <h3>Import from jsDelivr</h3>
+  <p>In <strong>Dashboard &gt; Branding &gt; Custom CSS</strong>, enter one line:</p>
+  <pre><code>@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/jellyfin-neon.css");</code></pre>
+  <h3>Paste the stylesheet</h3>
+  <p>Copy the whole content of <code>jellyfin-neon.css</code> into the same field.</p>
+
+  <h2 id="usage">Usage</h2>
+  <p>
+    After saving the custom CSS, reload the client with a hard refresh. The theme applies to every user of the server
+    unless a user turns off server-provided custom CSS in their display settings.
+  </p>
+  <p>
+    Clients that apply the theme: desktop and mobile browsers, the mobile apps, Jellyfin Media Player and the Samsung
+    Tizen app. Native TV apps that do not render the web client ignore custom CSS.
+  </p>
+
+  <h2 id="configuration">Configuration</h2>
+  <p>
+    The theme is recoloured by overriding <code>--neon-*</code> custom properties on <code>:root</code>, placed after
+    the import line. The full list is published here together with the stylesheet in 0.3.0.
+  </p>
+
+  <h2 id="reference">Reference</h2>
+  <p>
+    The public interface of the theme is its set of <code>--neon-*</code> custom properties. Renaming or removing one
+    is a breaking change and bumps the major version. The reference table is added in 0.3.0.
+  </p>
+
+  <h2 id="release-notes">Release notes</h2>
+  <p>See the <a href="changelog.html">changelog</a>.</p>
+</main>
+
+<footer class="site-footer">
+  Released under the MIT licence. The Rajdhani font is distributed under the SIL Open Font License 1.1. The logo is not
+  covered by the MIT licence.
+</footer>
+
+</body>
+</html>

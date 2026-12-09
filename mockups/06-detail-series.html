@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid mockup 06: series, season, episodes</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/detail.css">
+<style>
+.view-series .only-season, .view-season .only-series { display: none; }
+.parentName {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--neon-accent);
+  font: 600 1rem/1.3 var(--neon-font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body class="btn-discs ribbon-on view-series">
+
+<div class="backdropContainer" id="backdrop"></div>
+<div class="backgroundContainer withBackdrop"></div>
+
+<main class="itemDetailPage">
+  <div class="detailPagePrimaryContainer"><div class="detailInner" id="primary"></div></div>
+  <div class="detailPageSecondaryContainer"><div class="detailInner">
+    <div class="detailPagePrimaryContent" id="content"></div>
+
+    <div class="only-series">
+      <h2 class="sectionTitle">Next Up</h2>
+      <div class="itemsContainer scrollSlider backdrop" id="nextUp"></div>
+
+      <h2 class="sectionTitle">Seasons</h2>
+      <div class="itemsContainer scrollSlider portrait" id="seasons"></div>
+
+      <h2 class="sectionTitle">Cast &amp; Crew</h2>
+      <div class="itemsContainer scrollSlider portrait" id="people"></div>
+    </div>
+
+    <div class="only-season">
+      <h2 class="sectionTitle">Episodes</h2>
+      <div class="itemsContainer vertical-list" id="episodes" style="display:block"></div>
+    </div>
+  </div></div>
+</main>
+
+<details class="mock-panel" open>
+  <summary>Mockup options</summary>
+  <div class="group">
+    <span class="group-label">Page</span>
+    <div class="seg" data-prefix="view-">
+      <button type="button" data-value="series">Series</button>
+      <button type="button" data-value="season">Season + episodes</button>
+    </div>
+  </div>
+</details>
+
+<script src="shared/mock.js"></script>
+<script>
+(function () {
+  'use strict';
+  var mock = window.NeonMock;
+  var art = mock.DATA.shows[1];
+  var VIEWS = {
+    series: {
+      title: 'Dark',
+      misc: ['2017 - 2020', '3 Seasons', 'Ended'],
+      official: 'TV-MA',
+      rating: '8.4',
+      favourite: true,
+      playLabel: 'Resume S1:E4',
+      tagline: 'The question is not where, but when',
+      overview: 'The disappearance of two children in a small German town exposes the double lives and fractured relationships of four families, and a mystery that reaches back across three generations.',
+      details: [['Genres', 'Drama, Mystery, Science Fiction'], ['Studios', 'Wiedemann & Berg Television']],
+      art: art
+    },
+    season: {
+      title: 'Season 1',
+      misc: ['2017', '10 Episodes'],
+      official: 'TV-MA',
+      playLabel: 'Resume',
+      overview: 'When two children go missing, the search uncovers a web of secrets linking four families and a cave system beneath the town.',
+      art: art
+    }
+  };
+
+  mock.renderHeader([], -1, { back: true });
+  mock.fill('nextUp', 'backdrop', [mock.DATA.episodes[0]]);
+  mock.fill('seasons', 'portrait', [
+    { title: 'Season 1', sub: '2017', c1: art.c1, c2: art.c2, c3: art.c3, style: 3, count: 7 },
+    { title: 'Season 2', sub: '2019', c1: '#26221a', c2: art.c2, c3: '#e76f51', style: 0, count: 8 },
+    { title: 'Season 3', sub: '2020', c1: '#1a2226', c2: art.c2, c3: '#8ecae6', style: 2, count: 8 }
+  ]);
+  mock.fill('people', 'portrait', mock.people([
+    ['Louis Hofmann', 'Jonas Kahnwald'], ['Lisa Vicari', 'Martha Nielsen'], ['Oliver Masucci', 'Ulrich Nielsen'],
+    ['Karoline Eichhorn', 'Charlotte Doppler'], ['Maja Schone', 'Hannah Kahnwald'], ['Baran bo Odar', 'Director']
+  ]));
+  mock.fillEpisodeList('episodes', art, [
+    { title: 'Secrets', meta: '51m - 1 Dec 2017', played: true, overview: 'A missing child sets four families on a frantic hunt for answers as they unearth a mind-bending mystery that spans three generations.' },
+    { title: 'Lies', meta: '44m - 1 Dec 2017', played: true, overview: 'When a grim discovery leaves the police baffled, Ulrich seeks a search warrant for the power plant. A mysterious stranger checks into the hotel.' },
+    { title: 'Past and Present', meta: '45m - 1 Dec 2017', played: true, overview: 'It is 1986, and the son of the police chief has been missing for four weeks. A link emerges between then and now.' },
+    { title: 'Double Lives', meta: '47m - 1 Dec 2017', progress: 35, overview: 'Bizarre occurrences give Charlotte a sense of deja vu, and she suspects a connection to past events. Another child goes missing.' },
+    { title: 'Truths', meta: '45m - 1 Dec 2017', overview: 'Hannah takes her obsession too far. The stranger asks the hotel owner to deliver an important package. Martha is torn between two loves.' },
+    { title: 'Sic Mundus Creatus Est', meta: '51m - 1 Dec 2017', overview: 'Ulrich looks to the past for answers and digs up dark family secrets. Armed with new tools, Jonas probes the cave.' }
+  ]);
+
+  function show() {
+    var key = document.body.classList.contains('view-season') ? 'season' : 'series';
+    mock.renderDetail(VIEWS[key]);
+    if (key === 'season') {
+      var title = document.querySelector('.itemName');
+      title.insertAdjacentHTML('beforebegin', '<a class="parentName" href="#">Dark</a>');
+    }
+  }
+  mock.initControls();
+  Array.prototype.forEach.call(document.querySelectorAll('.seg[data-prefix="view-"] button'), function (button) {
+    button.addEventListener('click', show);
+  });
+  show();
+}());
+</script>
+</body>
+</html>

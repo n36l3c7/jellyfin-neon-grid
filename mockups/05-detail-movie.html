@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid mockup 05: movie detail</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/detail.css">
+</head>
+<body class="btn-discs ribbon-on">
+
+<div class="backdropContainer" id="backdrop"></div>
+<div class="backgroundContainer withBackdrop"></div>
+
+<main class="itemDetailPage">
+  <div class="detailPagePrimaryContainer"><div class="detailInner" id="primary"></div></div>
+  <div class="detailPageSecondaryContainer"><div class="detailInner">
+    <div class="detailPagePrimaryContent" id="content"></div>
+
+    <h2 class="sectionTitle">Cast &amp; Crew</h2>
+    <div class="itemsContainer scrollSlider portrait" id="people"></div>
+
+    <h2 class="sectionTitle">More Like This</h2>
+    <div class="itemsContainer scrollSlider portrait" id="similar"></div>
+  </div></div>
+</main>
+
+<details class="mock-panel" open>
+  <summary>Mockup options</summary>
+  <div class="group">
+    <span class="group-label">Title ribbon</span>
+    <div class="seg" data-prefix="ribbon-">
+      <button type="button" data-value="on">Glass band</button>
+      <button type="button" data-value="off">None</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Action buttons</span>
+    <div class="seg" data-prefix="btn-">
+      <button type="button" data-value="discs">Outlined discs</button>
+      <button type="button" data-value="chamfer">Chamfered tiles</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Backdrop blur</span>
+    <div class="seg" data-var="--neon-backdrop-blur">
+      <button type="button" data-value="14px">Blurred</button>
+      <button type="button" data-value="4px">Soft</button>
+      <button type="button" data-value="0px">Sharp</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Backdrop dim</span>
+    <div class="seg" data-var="--neon-backdrop-dim">
+      <button type="button" data-value="0.55">Light</button>
+      <button type="button" data-value="0.72">Medium</button>
+      <button type="button" data-value="0.84">Dark</button>
+    </div>
+  </div>
+</details>
+
+<script src="shared/mock.js"></script>
+<script>
+(function () {
+  'use strict';
+  var mock = window.NeonMock;
+  mock.renderHeader([], -1, { back: true });
+  mock.renderDetail({
+    title: 'Blade Runner 2049',
+    misc: ['2017', '2h 44m', 'Ends at 23:41'],
+    official: 'R',
+    rating: '8.0',
+    played: true,
+    favourite: true,
+    playLabel: 'Resume',
+    tagline: 'The key to the future is finally unearthed',
+    overview: 'Thirty years after the events of the first film, a new blade runner uncovers a long-buried secret that could plunge what is left of society into chaos. His discovery leads him on a search for a former blade runner who has been missing for three decades.',
+    details: [
+      ['Genres', 'Science Fiction, Drama, Mystery'],
+      ['Director', 'Denis Villeneuve'],
+      ['Writers', 'Hampton Fancher, Michael Green'],
+      ['Studios', 'Alcon Entertainment, Columbia Pictures']
+    ],
+    selects: [
+      ['Video', '1080p HEVC HDR10'],
+      ['Audio', 'Italian - AC3 5.1 - Default'],
+      ['Subtitles', 'English - SRT']
+    ],
+    art: mock.DATA.movies[0]
+  });
+  mock.fill('people', 'portrait', mock.people([
+    ['Ryan Gosling', 'K'], ['Harrison Ford', 'Rick Deckard'], ['Ana de Armas', 'Joi'], ['Sylvia Hoeks', 'Luv'],
+    ['Robin Wright', 'Lt. Joshi'], ['Jared Leto', 'Niander Wallace'], ['Denis Villeneuve', 'Director'], ['Hans Zimmer', 'Composer']
+  ]));
+  mock.fill('similar', 'portrait', mock.DATA.movies.slice(2, 10));
+  mock.initControls();
+}());
+</script>
+</body>
+</html>

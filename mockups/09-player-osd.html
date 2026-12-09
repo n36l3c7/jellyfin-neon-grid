@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Grid mockup 09: video player OSD</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/player.css">
+<style>
+html, body { height: 100%; overflow: hidden; }
+.videoPlayerContainer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-color: #000;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Top bar: gradient only, no line, so the picture stays clean */
+.osdHeader {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  height: 84px;
+  padding: 0 18px 20px;
+  background: linear-gradient(rgba(7, 7, 13, 0.88), rgba(7, 7, 13, 0));
+}
+.osdHeader .pageTitle {
+  margin: 0 0 0 10px;
+  font: 700 1.25rem/1.2 var(--neon-font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.osdHeader .headerRight { margin-left: auto; }
+
+.videoOsdBottom {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 5;
+  padding: 90px 3% 16px;
+  background: linear-gradient(rgba(7, 7, 13, 0), rgba(7, 7, 13, 0.94) 70%);
+}
+.osdTextContainer { margin-bottom: 8px; }
+.osdTitle { margin: 0; font: 700 1.5rem/1.2 var(--neon-font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.osdSecondary { color: var(--neon-muted); }
+
+.osdSeek { display: flex; align-items: center; }
+.osdSeek .sliderContainer { flex: 1; margin: 0 16px; }
+.chapterTick { position: absolute; top: 6px; width: 2px; height: 6px; background: rgba(7, 7, 13, 0.9); }
+
+/* Time bubble shown while scrubbing */
+.sliderBubble {
+  position: absolute;
+  bottom: 30px;
+  left: 62%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border: 1px solid rgba(var(--neon-accent-rgb), 0.7);
+  border-radius: 4px;
+  background: var(--neon-surface-2);
+  font: 600 0.95rem/1.5 var(--neon-font-display);
+  letter-spacing: 0.06em;
+}
+
+.osdControls { display: flex; align-items: center; margin-top: 4px; }
+.osdControls .spacer { flex: 1; }
+.osdControls .sliderContainer.slider-volume { width: 110px; margin: 0 10px 0 2px; }
+.osdEnds { margin-left: 16px; color: var(--neon-muted); font-size: 0.9rem; }
+
+.skipIntro { position: fixed; right: 3%; bottom: 150px; z-index: 6; }
+.skip-off .skipIntro { display: none; }
+
+@media (max-width: 760px) {
+  .osdControls .optional, .osdEnds, .osdHeader .optional { display: none; }
+  .osdTitle { font-size: 1.15rem; }
+  .skipIntro { bottom: 170px; }
+}
+</style>
+</head>
+<body class="skip-on">
+
+<div class="videoPlayerContainer" id="video"></div>
+
+<div class="osdHeader">
+  <button type="button" class="osdButton" aria-label="Back" data-icon="back"></button>
+  <h3 class="pageTitle">Dark</h3>
+  <div class="headerRight">
+    <button type="button" class="osdButton optional" aria-label="SyncPlay" data-icon="group"></button>
+    <button type="button" class="osdButton" aria-label="Cast" data-icon="cast"></button>
+  </div>
+</div>
+
+<button type="button" class="raised skipIntro">Skip Intro</button>
+
+<div class="videoOsdBottom">
+  <div class="osdTextContainer">
+    <h3 class="osdTitle">S1:E4 - Double Lives</h3>
+    <div class="osdSecondary">Dark</div>
+  </div>
+
+  <div class="osdSeek">
+    <span class="osdTime">16:31</span>
+    <div class="sliderContainer slider-seek" style="--value:35%; --buffer:52%">
+      <div class="track"><div class="buffer"></div><div class="lower"></div></div>
+      <span class="chapterTick" style="left:12%"></span>
+      <span class="chapterTick" style="left:44%"></span>
+      <span class="chapterTick" style="left:71%"></span>
+      <span class="chapterTick" style="left:93%"></span>
+      <div class="thumb"></div>
+      <div class="sliderBubble">29:08</div>
+    </div>
+    <span class="osdTime">-30:41</span>
+  </div>
+
+  <div class="osdControls">
+    <button type="button" class="osdButton optional" aria-label="Previous" data-icon="skipPrevious"></button>
+    <button type="button" class="osdButton" aria-label="Rewind" data-icon="rewind"></button>
+    <button type="button" class="osdButton primary" aria-label="Pause" data-icon="pause"></button>
+    <button type="button" class="osdButton" aria-label="Fast forward" data-icon="forward"></button>
+    <button type="button" class="osdButton optional" aria-label="Next" data-icon="skipNext"></button>
+    <span class="osdEnds">Ends at 23:41</span>
+    <span class="spacer"></span>
+    <button type="button" class="osdButton is-on" aria-label="Subtitles (on)" data-icon="subtitles"></button>
+    <button type="button" class="osdButton" aria-label="Audio" data-icon="audio"></button>
+    <button type="button" class="osdButton optional" aria-label="Volume" data-icon="volume"></button>
+    <div class="sliderContainer slider-volume optional" style="--value:70%">
+      <div class="track"><div class="lower"></div></div>
+      <div class="thumb"></div>
+    </div>
+    <button type="button" class="osdButton" aria-label="Settings" data-icon="settings"></button>
+    <button type="button" class="osdButton" aria-label="Fullscreen" data-icon="fullscreen"></button>
+  </div>
+</div>
+
+<details class="mock-panel" open style="bottom:auto; top:96px">
+  <summary>Mockup options</summary>
+  <div class="group">
+    <span class="group-label">Seek bar colour</span>
+    <div class="seg" data-var="--neon-seek-rgb">
+      <button type="button" data-value="255, 59, 92">Red (progress)</button>
+      <button type="button" data-value="61, 155, 255">Blue (accent)</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Skip intro button</span>
+    <div class="seg" data-prefix="skip-">
+      <button type="button" data-value="on">Shown</button>
+      <button type="button" data-value="off">Hidden</button>
+    </div>
+  </div>
+  <div class="group">
+    <span class="group-label">Picture</span>
+    <div class="seg" id="picture">
+      <button type="button" data-art="0" aria-pressed="true">Dark scene</button>
+      <button type="button" data-art="1" aria-pressed="false">Bright scene</button>
+    </div>
+  </div>
+</details>
+
+<script src="shared/mock.js"></script>
+<script>
+(function () {
+  'use strict';
+  var mock = window.NeonMock;
+  var scenes = [
+    { title: '', untitled: true, c1: '#1c1f26', c2: '#050608', c3: '#e9c46a', style: 2 },
+    { title: '', untitled: true, c1: '#f4f4f6', c2: '#bcc6d6', c3: '#7c8aa0', style: 2, light: true }
+  ];
+  function setScene(index) { document.getElementById('video').style.backgroundImage = mock.artwork(scenes[index], 1600, 900); }
+  setScene(0);
+  /* The red default comes from a nested variable; pin it so the option buttons can show their state. */
+  document.documentElement.style.setProperty('--neon-seek-rgb', '255, 59, 92');
+  mock.hydrateIcons();
+  mock.initControls();
+  Array.prototype.forEach.call(document.querySelectorAll('#picture button'), function (button) {
+    button.addEventListener('click', function () {
+      setScene(Number(button.getAttribute('data-art')));
+      Array.prototype.forEach.call(document.querySelectorAll('#picture button'), function (other) {
+        other.setAttribute('aria-pressed', String(other === button));
+      });
+    });
+  });
+}());
+</script>
+</body>
+</html>
