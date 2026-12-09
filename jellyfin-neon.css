@@ -866,6 +866,24 @@ img[src*="icon-transparent"] {
   }
 }
 
+/* Long page titles end in an ellipsis instead of running under the buttons. */
+.headerLeft .pageTitle {
+  display: block;
+  overflow: hidden;
+  min-width: 0;
+  line-height: 1.7em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.layout-mobile .headerRight {
+  margin-right: 8px;
+}
+
+.layout-mobile .headerLeft .pageTitle {
+  letter-spacing: 0.04em;
+}
+
 /* ==========================================================================
    12. Drawer
    ========================================================================== */
@@ -1069,6 +1087,19 @@ img[src*="icon-transparent"] {
 
 #loginPage .loginDisclaimer {
   color: var(--neon-muted);
+}
+
+/* The disclaimer only takes room when the server sets one. */
+#loginPage .readOnlyContent {
+  margin-bottom: 0;
+}
+
+#loginPage .loginDisclaimerContainer {
+  margin-top: 0;
+}
+
+#loginPage .loginDisclaimer:not(:empty) {
+  margin-top: 1.6em;
 }
 
 /* ==========================================================================
