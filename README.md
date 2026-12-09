@@ -3,16 +3,16 @@
 A cyberpunk neon CSS theme for the Jellyfin web client.
 
 [![Lint](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml/badge.svg)](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml)
-![Version](https://img.shields.io/badge/version-0.6.0-3d9bff)
+![Version](https://img.shields.io/badge/version-0.7.0-3d9bff)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-ffb224)](LICENSE)
 
 Documentation: <https://n36l3c7.github.io/jellyfin-neon-grid/>
 
 ## Status
 
-The project is under construction. Version 0.6.0 covers the foundation, the
-cards, the shell and the detail pages for movies, series, seasons and
-collections. Player and dialogs follow in the next releases.
+The project is under construction. Version 0.7.0 covers the foundation, the
+cards, the shell, the detail pages and playback: video player, sliders, now
+playing bar and queue. Dialogs and menus follow in the next release.
 Progress is tracked in the [changelog](CHANGELOG.md).
 
 ## What it is

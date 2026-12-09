@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-09
+
+### Added
+
+- Sliders: red with a glow for playback position, accent for volume and settings, restyled track, buffer and seek bubble, red chapter ticks.
+- Video player: fade-only top bar, darker bottom fade, display font for times, outlined play and pause button, chamfered skip button, framed up next dialog.
+- Now playing bar on the surface colour with a neon top line, and matching colours on the queue page.
+
 ## [0.6.0] - 2026-12-09
 
 ### Added
@@ -67,6 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Approved static design mockups for every area of the interface.
 - GitHub Pages site skeleton in `docs/`.
 
+[0.7.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.7.0
 [0.6.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.6.0
 [0.5.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.5.0
 [0.4.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.4.0
