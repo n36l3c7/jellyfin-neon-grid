@@ -25,9 +25,9 @@
   <p>A cyberpunk neon CSS theme for the Jellyfin web client.</p>
 
   <p class="note">
-    The project is under construction. Version 0.2.0 contains the repository scaffolding, the assets, the approved
-    design mockups and the local test environment. The theme stylesheet arrives in 0.3.0. Sections below describe what is planned and are completed
-    as each part ships.
+    The project is under construction. Version 0.3.0 ships the foundation of the theme: palette, fonts, logo, buttons
+    and form fields. Cards, header, detail pages, player and dialogs follow in the next releases, so for now the result
+    is a recoloured Jellyfin rather than the finished design.
   </p>
 
   <h2 id="overview">Overview</h2>
@@ -43,12 +43,17 @@
   </p>
 
   <h2 id="installation">Installation</h2>
-  <p>Available from version 0.3.0. Two methods will be supported.</p>
+  <p>Use one of the two methods below.</p>
   <h3>Import from jsDelivr</h3>
   <p>In <strong>Dashboard &gt; Branding &gt; Custom CSS</strong>, enter one line:</p>
-  <pre><code>@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@1/jellyfin-neon.css");</code></pre>
+  <pre><code>@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/jellyfin-neon.css");</code></pre>
+  <p><code>@0</code> follows the latest pre-release. It becomes <code>@1</code> when 1.0.0 is out.</p>
   <h3>Paste the stylesheet</h3>
   <p>Copy the whole content of <code>jellyfin-neon.css</code> into the same field.</p>
+  <p>
+    In both cases the theme loads the Rajdhani font from jsDelivr. Without network access to jsDelivr the titles fall
+    back to the system font.
+  </p>
 
   <h2 id="usage">Usage</h2>
   <p>
@@ -59,18 +64,56 @@
     Clients that apply the theme: desktop and mobile browsers, the mobile apps, Jellyfin Media Player and the Samsung
     Tizen app. Native TV apps that do not render the web client ignore custom CSS.
   </p>
+  <p>
+    Jellyfin does not apply custom CSS to the administration dashboard, so the dashboard keeps its stock look.
+  </p>
 
   <h2 id="configuration">Configuration</h2>
   <p>
-    The theme is recoloured by overriding <code>--neon-*</code> custom properties on <code>:root</code>, placed after
-    the import line. The full list is published here together with the stylesheet in 0.3.0.
+    The theme is customised by overriding <code>--neon-*</code> custom properties on <code>:root</code>, placed after
+    the import line or after the pasted stylesheet. This example changes the accent to cyan:
   </p>
+  <pre><code>@import url("https://cdn.jsdelivr.net/gh/n36l3c7/jellyfin-neon-grid@0/jellyfin-neon.css");
+
+:root {
+  --neon-accent-rgb: 0, 229, 255;
+  --neon-accent-channels: 0 229 255;
+}</code></pre>
+  <p>To replace the logo, point both logo properties at images you host:</p>
+  <pre><code>:root {
+  --neon-logo: url("https://example.com/wordmark.png");
+  --neon-logo-icon: url("https://example.com/icon.png");
+}</code></pre>
 
   <h2 id="reference">Reference</h2>
   <p>
     The public interface of the theme is its set of <code>--neon-*</code> custom properties. Renaming or removing one
-    is a breaking change and bumps the major version. The reference table is added in 0.3.0.
+    is a breaking change and bumps the major version.
   </p>
+  <table>
+    <thead>
+      <tr><th>Property</th><th>Default</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>--neon-bg</code></td><td><code>#07070d</code></td><td>Page background.</td></tr>
+      <tr><td><code>--neon-surface</code></td><td><code>#0e0f1a</code></td><td>Panels, header, drawer, dialogs.</td></tr>
+      <tr><td><code>--neon-surface-2</code></td><td><code>#161829</code></td><td>Raised controls: buttons, fields.</td></tr>
+      <tr><td><code>--neon-text</code></td><td><code>#eef1ff</code></td><td>Main text.</td></tr>
+      <tr><td><code>--neon-muted</code></td><td><code>#9aa3c7</code></td><td>Secondary text, labels, descriptions.</td></tr>
+      <tr><td><code>--neon-accent-rgb</code></td><td><code>61, 155, 255</code></td><td>Interaction and focus colour, as comma-separated RGB.</td></tr>
+      <tr><td><code>--neon-accent-channels</code></td><td><code>61 155 255</code></td><td>The same colour, space-separated. Keep it in sync with --neon-accent-rgb.</td></tr>
+      <tr><td><code>--neon-red-rgb</code></td><td><code>255, 59, 92</code></td><td>Progress, played state, badges, destructive actions.</td></tr>
+      <tr><td><code>--neon-amber-rgb</code></td><td><code>255, 178, 36</code></td><td>Favourites, ratings, section markers.</td></tr>
+      <tr><td><code>--neon-on-accent</code></td><td><code>#07070d</code></td><td>Text and icons on an accent-coloured surface.</td></tr>
+      <tr><td><code>--neon-radius</code></td><td><code>6px</code></td><td>Corner radius of cards and images.</td></tr>
+      <tr><td><code>--neon-chamfer</code></td><td><code>8px</code></td><td>Size of the cut corner on filled buttons.</td></tr>
+      <tr><td><code>--neon-glitch-time</code></td><td><code>0.4s</code></td><td>Duration of the card hover glitch.</td></tr>
+      <tr><td><code>--neon-font-display</code></td><td><code>"Rajdhani", ...</code></td><td>Titles, buttons, labels.</td></tr>
+      <tr><td><code>--neon-font-body</code></td><td><code>"Noto Sans", ...</code></td><td>Body text.</td></tr>
+      <tr><td><code>--neon-logo</code></td><td><code>embedded image</code></td><td>Wordmark logo, as a url("...") value.</td></tr>
+      <tr><td><code>--neon-logo-icon</code></td><td><code>embedded image</code></td><td>Square logo icon, as a url("...") value.</td></tr>
+    </tbody>
+  </table>
 
   <h2 id="release-notes">Release notes</h2>
   <p>See the <a href="changelog.html">changelog</a>.</p>
