@@ -25,7 +25,7 @@
   <p>A cyberpunk neon CSS theme for the Jellyfin web client.</p>
 
   <p class="note">
-    The project is under construction. Version 0.8.0 covers the foundation, the cards, the shell, the detail pages, playback, and dialogs, menus and toasts. Mobile and TV polish follows in the next release.
+    The project is feature complete. Version 0.9.0 covers every area of the client and adds the mobile and TV polish. The next release is 1.0.0, which freezes the public variables.
   </p>
 
   <h2 id="overview">Overview</h2>
@@ -61,6 +61,11 @@
   <p>
     Clients that apply the theme: desktop and mobile browsers, the mobile apps, Jellyfin Media Player and the Samsung
     Tizen app. Native TV apps that do not render the web client ignore custom CSS.
+  </p>
+  <p>
+    Older TV browsers are supported: the base rules avoid <code>backdrop-filter</code>, <code>:has()</code>,
+    <code>inset</code>, <code>clamp()</code> and flex <code>gap</code>. Newer features, such as the header that fades
+    in on scroll, are progressive enhancements. The TV layout uses no blur.
   </p>
   <p>
     Jellyfin does not apply custom CSS to the administration dashboard, so the dashboard keeps its stock look.

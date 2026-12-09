@@ -3,16 +3,16 @@
 A cyberpunk neon CSS theme for the Jellyfin web client.
 
 [![Lint](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml/badge.svg)](https://github.com/n36l3c7/jellyfin-neon-grid/actions/workflows/lint.yml)
-![Version](https://img.shields.io/badge/version-0.8.0-3d9bff)
+![Version](https://img.shields.io/badge/version-0.9.0-3d9bff)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-ffb224)](LICENSE)
 
 Documentation: <https://n36l3c7.github.io/jellyfin-neon-grid/>
 
 ## Status
 
-The project is under construction. Version 0.8.0 covers the foundation, the
-cards, the shell, the detail pages, playback, and dialogs, menus and toasts.
-Mobile and TV polish follows in the next release.
+The project is feature complete. Version 0.9.0 covers every area of the client
+and adds the mobile and TV polish. The next release is 1.0.0, which freezes
+the public variables.
 Progress is tracked in the [changelog](CHANGELOG.md).
 
 ## What it is
@@ -32,6 +32,10 @@ other theme.
 - A client that applies server custom CSS: desktop and mobile browsers, the
   mobile apps, Jellyfin Media Player, and the Samsung Tizen app. Native TV
   apps that do not render the web client ignore custom CSS.
+- Older TV browsers are supported: the base rules avoid `backdrop-filter`,
+  `:has()`, `inset`, `clamp()` and flex `gap`. Newer features, such as the
+  header that fades in on scroll, are progressive enhancements. The TV layout
+  uses no blur.
 
 ## Installation
 

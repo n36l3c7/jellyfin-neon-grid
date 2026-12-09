@@ -185,8 +185,18 @@ function buildShots(baseUrl, ids, config) {
         }
         await page.waitForSelector('video', { timeout: 30000 });
         await page.waitForTimeout(3000);
-        await page.mouse.move(400, 400);
-        await page.mouse.move(500, 500);
+        if (config.touch) {
+          // Touch layouts toggle the controls on a tap. Wait until they have hidden
+          // themselves, so that a single tap is known to bring them back.
+          await page.waitForTimeout(4000);
+          const visible = await page.locator('.videoOsdBottom-maincontrols:not(.hide)').count();
+          if (!visible) {
+            await page.touchscreen.tap(config.viewport.width / 2, config.viewport.height / 3);
+          }
+        } else {
+          await page.mouse.move(400, 400);
+          await page.mouse.move(500, 500);
+        }
         await page.waitForTimeout(600);
         return true;
       },

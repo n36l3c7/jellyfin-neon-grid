@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-09
+
+### Added
+
+- Compatibility notes for older TV browsers in the documentation.
+
+### Fixed
+
+- Long page titles in the header end in an ellipsis instead of running under the buttons.
+- The user button no longer touches the screen edge in the mobile layout.
+- The login panel no longer leaves empty room for a disclaimer the server does not set.
+- Screenshot suite: the player controls are captured reliably on touch layouts.
+
 ## [0.8.0] - 2026-12-09
 
 ### Added
@@ -85,6 +98,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Approved static design mockups for every area of the interface.
 - GitHub Pages site skeleton in `docs/`.
 
+[0.9.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.9.0
 [0.8.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.8.0
 [0.7.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.7.0
 [0.6.0]: https://github.com/n36l3c7/jellyfin-neon-grid/releases/tag/v0.6.0
